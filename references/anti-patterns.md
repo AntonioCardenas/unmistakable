@@ -170,7 +170,7 @@ Run this on the first viewport before calling any UI done. Add one point per yes
 - **Data encodings.** Heatmap scales, map legends, and chart ramps are information, not decoration. Use `var()` stops (not flagged) or waive the line.
 - **Photography scrims.** Neutral black-to-transparent gradients for text legibility over photos are not flagged.
 - **Real floating layers.** Menus, popovers, dialogs, and toasts use `--shadow-overlay`.
-- **Modal scrims.** `::backdrop`, `.overlay`, and `fixed inset-0` layers may blur what is behind them; they are not flagged.
+- **Modal scrims & iOS system chrome.** `::backdrop`, `.overlay`, and `fixed inset-0` layers may blur what is behind them. On iOS (where Liquid Glass / system materials are native), floating/sticky navigation bars, tab bars, toolbars, sheets, popovers, and `@supports (-webkit-touch-callout: none)` / `ios-*` targets are also exempt from `UNM-45`; resting content cards still use opaque surface tokens.
 - **Loading indicators.** Spinners, skeleton shimmer, and progress bars may loop; they are not flagged, and they still need a reduced-motion path.
 - **Committed styles.** A genuine neobrutalist brief can use hard offset shadows; a genuine retro-futurist brief can glow. The brief must say so in writing.
 

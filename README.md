@@ -83,7 +83,7 @@ The full catalog with fixes and exceptions lives in [references/anti-patterns.md
 | Gradient headline text | Weight, scale, or one solid accent word | `UNM-03` |
 | Neon glow halos and colored shadows | `1px` border plus a solid fill; neutral shadows on floating layers only | `UNM-06`, `UNM-43` |
 | Heavy or stacked shadows on resting cards | Borders and surface tint steps | `UNM-44` |
-| Glassmorphism panels | Opaque surfaces with a hairline | `UNM-45` |
+| Glassmorphism on resting cards | Opaque surfaces with a hairline (modal scrims & iOS/floating system chrome exempt) | `UNM-45` |
 | Blurred orbs and aurora blobs | Real imagery or a committed color field | `UNM-46` |
 | Floating, bobbing, pulsing idle animation | Motion only in response to input or real state | `UNM-47` |
 | Eyebrow pill above the headline | Start with the heading | `UNM-01` |

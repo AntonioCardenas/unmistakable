@@ -208,7 +208,7 @@ RULES: List[Dict[str, str]] = [
     {"id": "UNM-42", "sev": "P2", "cat": "Slop", "desc": "Stock AI purple accent (Tailwind indigo/violet/purple 400-700 or equivalent)", "fix": "Derive the accent from the product's real materials in DESIGN.md; waive with a reason only when the brand genuinely pins this hue."},
     {"id": "UNM-43", "sev": "P2", "cat": "Slop", "desc": "Colored shadow or glow (chromatic box-shadow, text-shadow, or drop-shadow)", "fix": "Keep shadows neutral and only on floating layers; show emphasis with solid fill, weight, or a 1px border instead of a colored halo."},
     {"id": "UNM-44", "sev": "P2", "cat": "Slop", "desc": "Heavy or stacked decorative drop shadow (elevation soup)", "fix": "Express depth with 1px borders and surface tint steps; keep one subtle neutral --shadow-overlay token for menus, popovers, and dialogs."},
-    {"id": "UNM-45", "sev": "P2", "cat": "Slop", "desc": "Glassmorphism panel (backdrop-filter blur on a translucent surface)", "fix": "Use an opaque surface token with a 1px border; reserve backdrop blur for a modal scrim if at all."},
+    {"id": "UNM-45", "sev": "P2", "cat": "Slop", "desc": "Glassmorphism on resting content (backdrop-filter blur outside modal scrims and iOS/floating system chrome)", "fix": "Use an opaque surface token with a 1px border for content cards; reserve backdrop blur for modal scrims or iOS/floating system chrome (nav/tab bars, toolbars, sheets)."},
     {"id": "UNM-46", "sev": "P2", "cat": "Slop", "desc": "Blurred decorative orb or aurora blob (filter: blur >= 40px)", "fix": "Delete ambient blobs; let real product imagery, type scale, or a committed color field carry the atmosphere."},
     {"id": "UNM-47", "sev": "P2", "cat": "Motion", "desc": "Idle infinite decorative animation (float, bob, glow pulse, gradient shift, bounce)", "fix": "Animate only in response to user input or real state (loading, progress); remove ambient loops."},
     {"id": "UNM-48", "sev": "P3", "cat": "Sloppy", "desc": "Border-radius drift (more than 3 distinct radius steps in one file)", "fix": "Collapse radii into --radius-sm / --radius-md / --radius-lg tokens (plus none and full)."},
@@ -285,7 +285,14 @@ ORB_FILTER_RE = re.compile(r"(?<![\w-])filter\s*:\s*[\"'`]?[^;{}\"'`]*?blur\(\s*
 GLASS_DECL_RE = re.compile(r"(?:-webkit-)?(?:backdrop-filter|backdropFilter|WebkitBackdropFilter)\s*:\s*[\"'`]?[^;{}\"'`]*blur\(", re.I)
 INFINITE_ANIM_RE = re.compile(r"(?<![\w-])animation(?:-iteration-count|IterationCount)?\s*:\s*[\"'`]?([^;{}\"'`]*\binfinite\b[^;{}\"'`]*)", re.I)
 IDLE_ALLOW_RE = re.compile(r"spin|rotat|load|skeleton|shimmer|progress|indeterminate|caret|cursor|blink|typing|busy|pending", re.I)
-OVERLAY_SELECTOR_RE = re.compile(r"overlay|backdrop|scrim|modal-bg|lightbox", re.I)
+OVERLAY_SELECTOR_RE = re.compile(
+    r"overlay|backdrop|scrim|modal-bg|lightbox|tab-?bar|tool-?bar|nav-?bar|navigation-?bar|bottom-?bar|floating-?bar|action-?bar|bottom-?sheet|action-?sheet|popover|sheet|ios-|liquid-glass|system-material|data-platform\s*=\s*[\"']?ios|-webkit-touch-callout",
+    re.I,
+)
+TW_CHROME_EXEMPT_RE = re.compile(
+    r"(?<![\w-])(?:inset-0|(?:fixed|sticky)(?=.*\b(?:top-0|bottom-0|inset-x-0)\b)|(?:top-0|bottom-0|inset-x-0)(?=.*\b(?:fixed|sticky)\b)|tab-?bar|tool-?bar|nav-?bar|navigation-?bar|bottom-?bar|floating-?bar|bottom-?sheet|ios-|liquid-glass|system-material)(?![\w-])",
+    re.I,
+)
 
 # --- Tailwind utility patterns ---------------------------------------------------
 TW_NEUTRAL_FAMILIES = frozenset({
@@ -814,7 +821,11 @@ def scan_tailwind(text: str, add_finding: AddFinding) -> None:
         add_finding("UNM-44", line_of(text, m.start()), extra="shadow-2xl")
     for m in TW_GLASS_RE.finditer(text):
         klass = enclosing_string(text, m.start())
-        if re.search(r"(?<![\w-])inset-0(?![\w-])", klass):
+        if TW_CHROME_EXEMPT_RE.search(klass):
+            continue
+        # Also exempt <nav>/<header> elements using sticky/fixed chrome
+        tag_start = text.rfind("<", 0, m.start())
+        if tag_start != -1 and re.match(r"<(?:nav|header)\b", text[tag_start:tag_start + 10], re.I):
             continue
         add_finding("UNM-45", line_of(text, m.start()), extra=m.group(0))
     for m in TW_ORB_RE.finditer(text):
@@ -1070,7 +1081,8 @@ def scan_css_block(css: str, base_line: int, add_finding: AddFinding) -> None:
                     add_finding("UNM-17", sline)
 
         glass = GLASS_DECL_RE.search(body)
-        if glass and not OVERLAY_SELECTOR_RE.search(selector):
+        preceding_ctx = css[max(0, m.start() - 160):m.start()]
+        if glass and not OVERLAY_SELECTOR_RE.search(selector) and not OVERLAY_SELECTOR_RE.search(preceding_ctx):
             add_finding("UNM-45", ln(body_offset + glass.start()))
 
         anim = INFINITE_ANIM_RE.search(body)

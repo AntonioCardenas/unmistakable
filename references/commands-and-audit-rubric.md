@@ -138,7 +138,7 @@ Run `/unmistakable critique` independent of mechanical linter noise first, answe
 | `UNM-42` | P2 | Slop | Stock AI purple accent (Tailwind `indigo`/`violet`/`purple` 400-700 hex, rgb, OKLCH, or utility classes), once per file |
 | `UNM-43` | P2 | Slop | Colored (chromatic) `box-shadow`, `drop-shadow`, or `text-shadow` glow, including `shadow-<color>-500/50` |
 | `UNM-44` | P2 | Slop | Heavy or stacked shadow: blur `>= 48px`, spread `>= 16px`, `3+` blurred layers, or `shadow-2xl` |
-| `UNM-45` | P2 | Slop | Glassmorphism: `backdrop-filter: blur()` or `backdrop-blur-*` outside modal scrims and `fixed inset-0` overlays |
+| `UNM-45` | P2 | Slop | Glassmorphism on resting content: `backdrop-filter: blur()` or `backdrop-blur-*` outside modal scrims, `fixed inset-0` overlays, and iOS/floating system chrome (nav/tab bars, toolbars, sheets) |
 | `UNM-46` | P2 | Slop | Blurred decorative orb: `filter: blur(>= 40px)` or `blur-2xl` / `blur-3xl` |
 | `UNM-47` | P2 | Motion | Idle infinite animation not tied to loading (`float`, `glow`, `bounce`, `marquee`, gradient shift) |
 | `UNM-48` | P3 | Sloppy | More than 3 distinct `border-radius` literals or `rounded-*` steps in one file |

@@ -211,6 +211,9 @@ class UnmistakableSkillTests(unittest.TestCase):
         .menu { box-shadow: var(--shadow-overlay); border-radius: 6px; }
         .dialog::backdrop { backdrop-filter: blur(4px); }
         .modal-overlay { backdrop-filter: blur(6px); }
+        .tab-bar { position: sticky; bottom: 0; backdrop-filter: blur(20px); }
+        .ios-sheet { backdrop-filter: blur(24px); }
+        @supports (-webkit-touch-callout: none) { .panel { backdrop-filter: blur(18px); } }
         .spinner { animation: spin 800ms linear infinite; }
         .skeleton { animation: shimmer 1.2s ease-in-out infinite; }
         .pill { border-radius: 9999px; }
@@ -249,6 +252,8 @@ class UnmistakableSkillTests(unittest.TestCase):
             '        <button className="rounded-lg bg-gradient-to-r from-orange-500 to-rose-500 shadow-lg shadow-indigo-500/50">Start</button>\n'
             '        <span className="rounded-md rounded-xl rounded-sm z-[9999] animate-bounce">Loved by 50,000+ developers</span>\n'
             '        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" />\n'
+            '        <nav className="sticky top-0 inset-x-0 backdrop-blur-md" />\n'
+            '        <div className="tab-bar fixed bottom-0 inset-x-0 backdrop-blur-lg" />\n'
             '      </div>\n'
             '    </section>\n'
             '  );\n'
@@ -257,8 +262,8 @@ class UnmistakableSkillTests(unittest.TestCase):
         flagged = self._scan_text("Hero.tsx", jsx)
         for rule in ("UNM-03", "UNM-07", "UNM-41", "UNM-42", "UNM-43", "UNM-44", "UNM-45", "UNM-46", "UNM-47", "UNM-48", "UNM-49"):
             self.assertIn(rule, flagged)
-        overlay_hits = [f for f in self._findings if f["rule"] == "UNM-45" and f["line"] == 9]
-        self.assertEqual(overlay_hits, [], "Full-screen overlay scrim should not count as glassmorphism")
+        overlay_hits = [f for f in self._findings if f["rule"] == "UNM-45" and f["line"] in (9, 10, 11)]
+        self.assertEqual(overlay_hits, [], "Overlay scrims and iOS/floating system chrome should not count as glassmorphism")
 
     def test_structured_data_and_link_rules(self) -> None:
         page = """<!doctype html>

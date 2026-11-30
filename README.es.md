@@ -65,7 +65,7 @@ El catálogo completo, con correcciones y excepciones, está en [references/anti
 | Degradados decorativos en fondos, botones y bordes | Tokens semánticos sólidos | `UNM-41` |
 | Halos de neón y sombras de color | Borde de `1px` y relleno sólido; sombras neutras solo en capas flotantes | `UNM-06`, `UNM-43` |
 | Sombras pesadas o apiladas en tarjetas en reposo | Bordes y escalones de superficie | `UNM-44` |
-| Glassmorphism | Superficies opacas con una línea fina | `UNM-45` |
+| Glassmorphism en tarjetas en reposo | Superficies opacas con una línea fina (exentos scrims modales y cromo nativo iOS/flotante) | `UNM-45` |
 | Orbes difuminados y blobs tipo aurora | Imagen real o un campo de color | `UNM-46` |
 | Animaciones en bucle que flotan o laten | Movimiento solo como respuesta a una acción o estado real | `UNM-47` |
 | Píldora "eyebrow" sobre el titular | Empezar con el encabezado | `UNM-01` |
