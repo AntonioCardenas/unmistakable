@@ -4,7 +4,8 @@
   "reference_images": [],
   "params": {
     "aspect_ratio": "16:9",
-    "image_size": "2K"
+    "image_size": "2K",
+    "dimensions": "1280x640"
   },
   "cost": "$0.07",
   "created": "2026-11-26T06:43:19Z",

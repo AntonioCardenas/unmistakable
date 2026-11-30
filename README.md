@@ -14,15 +14,15 @@ A design skill for coding agents that bans the purple gradients, neon glows, gla
 
 Works with **Claude Code**, **Cursor**, **Codex CLI**, **Gemini CLI**, **GitHub Copilot**, **Windsurf**, **OpenCode**, and **Google Antigravity**.
 
-[Install](#install) · [What it bans](#what-it-bans) · [Scanner](#the-scanner) · [GitHub Action](#github-action) · [Commands](#commands) · [SEO and GEO](#seo-and-geo) · [FAQ](#faq)
+[Install](#install) · [What it bans](#what-it-bans) · [Scanner](#the-scanner) · [GitHub Action](#github-action) · [Commands](#commands) · [SEO and GEO](#seo-and-geo) · [Articles](#articles-and-resources) · [FAQ](#faq)
 
-*Read this in other languages: [English](README.md), [Español](README.es.md).*
+*Read this in other languages: [English](README.md), [Español](README.es.md) · Deep-dive articles: [English (Dev.to)](https://dev.to/turingsoracle/unmistakable-skill-offline-ai-ui-slop-scanner-design-system-1oai) · [Español (Dev.to)](https://dev.to/angularfirebase/unmistakable-skill-escaner-offline-anti-slop-y-diseno-ui-para-ia-38h4).*
 
 </div>
 
 ![Hand-drafted comparison sheet on graph paper. Left panel, labeled Default slop, 55 findings: a 50/50 hero with a pill badge, two pill buttons, and three icon cards, struck through in red. Right panel, labeled Unmistakable, 0 findings: bold typographic hierarchy, a technical cross-section with dimension arrows, and a spec table.](assets/before-after.png)
 
-<sub>Illustration of the two fixture pages in <a href="evals/fixtures/">evals/fixtures/</a>: the same product and facts, built once the way agents default and once with this skill. The finding counts are real; run the scanner on both yourself.</sub>
+<sub><strong>Without Unmistakable vs. With Unmistakable:</strong> Illustration of the two fixture pages in <a href="evals/fixtures/">evals/fixtures/</a>: the same product and facts, built once the way agents default (55 findings) and once with this skill (0 findings). The finding counts are real; run the scanner on both yourself.</sub>
 
 ## Why this exists
 
@@ -195,9 +195,9 @@ Public pages ship ready for both classic search and AI answer engines (ChatGPT s
 
 Details: [references/seo-and-geo-patterns.md](references/seo-and-geo-patterns.md).
 
-## How it compares
+## How it compares: Without Unmistakable vs. With Unmistakable
 
-| | Prompt-only design rules | Unmistakable |
+| | Without Unmistakable (prompt-only rules) | With Unmistakable |
 |---|---|---|
 | Taste guidance | Adjectives ("make it modern") | Visitor Modes, a Direction Contract, a depth model, and a 60-second slop review |
 | Enforcement | None | 57 deterministic rules, `--fail-on`, SARIF, a GitHub Action |
@@ -208,6 +208,14 @@ Details: [references/seo-and-geo-patterns.md](references/seo-and-geo-patterns.md
 | Runtime | Not applicable | Python standard library, offline |
 
 Unmistakable complements accessibility and performance tools like axe and Lighthouse. It catches the taste-level and content-level tells they do not look for.
+
+## Articles and resources
+
+- **Deep-dive article (English):** [Unmistakable Skill: Offline AI UI Slop Scanner & Design System](https://dev.to/turingsoracle/unmistakable-skill-offline-ai-ui-slop-scanner-design-system-1oai) on Dev.to
+- **Deep-dive article (Español):** [Unmistakable Skill: Escáner offline anti-slop y diseño UI para IA](https://dev.to/angularfirebase/unmistakable-skill-escaner-offline-anti-slop-y-diseno-ui-para-ia-38h4) on Dev.to
+- **Before/after fixture source:** [evals/fixtures/slop-landing.html](evals/fixtures/slop-landing.html) vs. [evals/fixtures/unmistakable-landing.html](evals/fixtures/unmistakable-landing.html)
+- **Design system specification:** [DESIGN.md](DESIGN.md)
+- **AI agent indexes:** [llms.txt](llms.txt) and [llms-full.txt](llms-full.txt)
 
 ## FAQ
 

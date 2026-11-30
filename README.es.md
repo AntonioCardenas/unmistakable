@@ -12,13 +12,13 @@ Una skill de diseño para agentes de código que prohíbe los degradados morados
 
 Funciona con **Claude Code**, **Cursor**, **Codex CLI**, **Gemini CLI**, **GitHub Copilot**, **Windsurf**, **OpenCode** y **Google Antigravity**.
 
-*Leer en otros idiomas: [English](README.md), [Español](README.es.md).*
+*Leer en otros idiomas: [English](README.md), [Español](README.es.md) · Artículos a fondo: [Español (Dev.to)](https://dev.to/angularfirebase/unmistakable-skill-escaner-offline-anti-slop-y-diseno-ui-para-ia-38h4) · [English (Dev.to)](https://dev.to/turingsoracle/unmistakable-skill-offline-ai-ui-slop-scanner-design-system-1oai).*
 
 </div>
 
 ![Lámina de comparación dibujada a mano sobre papel milimetrado. Panel izquierdo, Default slop, 55 hallazgos: hero 50/50 con píldora, dos botones píldora y tres tarjetas con icono, tachados en rojo. Panel derecho, Unmistakable, 0 hallazgos: jerarquía tipográfica, corte técnico con cotas y tabla de especificaciones.](assets/before-after.png)
 
-<sub>Ilustración de las dos páginas de <a href="evals/fixtures/">evals/fixtures/</a>: mismo producto y mismos datos, construidos como lo hace un agente por defecto y con esta skill. Los conteos son reales; ejecuta el escáner en ambas.</sub>
+<sub><strong>Sin Unmistakable vs. Con Unmistakable (Without Unmistakable vs. With Unmistakable):</strong> Ilustración de las dos páginas de <a href="evals/fixtures/">evals/fixtures/</a>: mismo producto y mismos datos, construidos como lo hace un agente por defecto (55 hallazgos) y con esta skill (0 hallazgos). Los conteos son reales; ejecuta el escáner en ambas.</sub>
 
 ## Por qué existe
 
@@ -102,6 +102,22 @@ python3 scripts/check_foundations.py .                   # 18 compuertas de lanz
 | **Construcción y dirección** | `shape` · `build` · `deslop` · `graphics` · `typeset` · `layout` · `colorize` · `animate` · `bolder` · `quieter` · `distill` |
 | **Evaluación** | `audit` (puntuación `0-24` en 6 dimensiones con severidad `P0-P3`) · `critique` |
 | **Producción, SEO/GEO y entrega** | `harden` · `optimize` · `seo` · `foundations` (18 compuertas) · `polish` |
+
+## Sistemas de diseño vivos y brand books A4
+
+`/unmistakable system https://tu-sitio.com` extrae colores reales, tipografías, el logo SVG exacto y principios documentados, sin inventar eslóganes ni redibujar marcas. Registra también el lenguaje gráfico: familia de iconos, grosor de trazo, escala de tamaños e inventario de motivos en `DESIGN.md`, `design/tokens.css`, `design/design-system.html` y un brand book A4 en PDF listo para impresión.
+
+![Lámina de especificación dibujada a mano sobre papel milimetrado: marca denominativa Unmistakable sobre línea de referencia, wireframe de viewport web con cotas y tres muestras de tokens sombreadas, marco móvil y árbol de nodos etiquetado Grid, Tokens y GEO.](assets/unmistakable-showcase.png)
+
+<sub>Este repositorio sigue su propio sistema: cada recurso gráfico utiliza el lenguaje de lámina técnica definido en <a href="DESIGN.md">DESIGN.md</a>.</sub>
+
+## Artículos y recursos
+
+- **Artículo a fondo (Español, Dev.to):** [Unmistakable Skill: Escáner offline anti-slop y diseño UI para IA](https://dev.to/angularfirebase/unmistakable-skill-escaner-offline-anti-slop-y-diseno-ui-para-ia-38h4)
+- **Artículo a fondo (English, Dev.to):** [Unmistakable Skill: Offline AI UI Slop Scanner & Design System](https://dev.to/turingsoracle/unmistakable-skill-offline-ai-ui-slop-scanner-design-system-1oai)
+- **Fixtures comparativos (Sin Unmistakable vs. Con Unmistakable):** [evals/fixtures/slop-landing.html](evals/fixtures/slop-landing.html) vs. [evals/fixtures/unmistakable-landing.html](evals/fixtures/unmistakable-landing.html)
+- **Especificación del sistema de diseño:** [DESIGN.md](DESIGN.md)
+- **Índices para agentes de IA:** [llms.txt](llms.txt) y [llms-full.txt](llms-full.txt)
 
 ## Preguntas frecuentes
 
