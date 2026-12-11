@@ -270,6 +270,22 @@ unmistakable/
 └── llms-full.txt                     # Single-fetch reference for AI agents
 ```
 
+## Privacy and data handling
+
+Unmistakable collects nothing. It has no server, no account, no analytics, and no telemetry, and it does not read or store personal data.
+
+**What it runs.** Three Python scripts, standard library only, on files you point them at:
+
+- `scripts/detect_slop.py` reads HTML, JSX, TSX, Vue, Svelte, Astro, CSS, and SCSS files and prints findings to the terminal, or as JSON or SARIF to stdout. It opens no network connections.
+- `scripts/check_foundations.py` reads files in the project folder you pass it and prints a gate report. It opens no network connections.
+- `scripts/render_brand_book.py` starts a Chrome, Chromium, or Edge browser already installed on your machine (found on `PATH` or through the optional `CHROME_BIN` variable) in headless mode to print a local HTML file to a PDF. The bundled design-system and brand-book templates link the brand's typefaces from Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`), so opening or rendering them requests those font files, as any web page using Google Fonts does. Remove the `<link>` tags and self-host the fonts if you need fully offline output.
+
+**What it writes.** Only the files a command names, inside your project: `PRODUCT.md`, `DESIGN.md`, `design/tokens.css`, `design/design-system.html`, `design/brand-book-a4.html`, `design/brand-book-a4.pdf`, the UI files you ask the agent to edit, and the SARIF file you redirect output to. Nothing is written outside your project and nothing is kept between sessions.
+
+**What it fetches.** Only the Google Fonts files above, when a generated design-system or brand-book page is opened or rendered. When you give `/unmistakable system` a URL, your agent reads that page with its own web tools, under its own permissions, to extract brand colors and type. The skill sends none of your data to any service.
+
+**The GitHub Action** runs the same offline scanner inside your workflow and writes a SARIF file there. Uploading it to GitHub code scanning is a separate step you add yourself.
+
 ## Credits
 
 Built with the methodology of [robonuggets/skill-creator-plus](https://github.com/robonuggets/skill-creator-plus), extending ideas from [google-gemini/demolab](https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md) (opening-screen formats, 2-family and 3-size type), [robonuggets/design-system](https://github.com/robonuggets/design-system) (evidence-first extraction and A4 brand books), and [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (visitor modes, steering commands, craft floor, and slop detection).

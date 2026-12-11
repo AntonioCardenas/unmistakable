@@ -113,7 +113,7 @@ Author tokens once in standard CSS Custom Properties (`design/tokens.css` or `:r
 
 ### Mapping across frameworks without lock-in
 - **Tailwind CSS v4:** Map semantic variables inside `@theme inline { --color-canvas: var(--color-bg); --color-ink: var(--color-text); }` so utilities (`bg-canvas`, `text-ink`) inherit theme switching automatically.
-- **React / Next.js / Solid:** Import `tokens.css` once in the root layout; pass semantic tokens to CSS Modules, Tailwind, or zero-runtime style objects rather than hardcoding hex literals in JSX.
+- **React / Next.js / Solid:** Import `tokens.css` once in the root layout; reference semantic tokens from CSS Modules, Tailwind, or zero-runtime style objects rather than hardcoding hex literals in JSX.
 - **Vue / Nuxt / SvelteKit / Astro:** Import `tokens.css` in the app shell; scoped `<style>` blocks read `var(--color-*)` directly across component boundaries and Shadow DOM.
 - **Angular:** Declare tokens on `:root` in `styles.css`; Signals-driven components toggle `document.documentElement.dataset.theme` with zero runtime style recalculation loops.
 
