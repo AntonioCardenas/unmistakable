@@ -8,6 +8,7 @@
     "format": "PNG (indexed 48-color FASTOCTREE, IHDR/PLTE/IDAT/IEND stripped, zero ASCII pattern collisions)"
   },
   "outputs": [
+    "plugins/unmistakable/.claude-plugin/icon.png",
     ".claude-plugin/icon.png"
   ],
   "created": "2026-12-11T04:17:31Z",

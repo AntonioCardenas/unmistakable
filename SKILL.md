@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Framework-agnostic (React, Next.js, Vue, Nuxt, SvelteKit, Astro, Angular, Solid, Web Components, Tailwind CSS, vanilla HTML/CSS). Bundled scripts use Python 3.8+ standard library only."
 metadata:
   author: Antonio Cardenas
-  version: "1.2.0"
+  version: "1.2.1"
   repository: "https://github.com/AntonioCardenas/unmistakable"
 ---
 
