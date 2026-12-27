@@ -5,18 +5,23 @@
 # Unmistakable
 
 **Stop shipping AI slop.**<br>
-A design skill for coding agents that bans the purple gradients, neon glows, glass cards, and 50/50 heroes every model defaults to, keeps every icon and graphic in one visual language, then proves it with a 57-rule offline scanner.
+A design skill that keeps coding agents away from generic AI-looking UI, plus a 57-rule offline scanner that flags it in your code before you ship.
 
 [![CI](https://github.com/AntonioCardenas/unmistakable/actions/workflows/ci.yml/badge.svg)](https://github.com/AntonioCardenas/unmistakable/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![57 rules](https://img.shields.io/badge/scanner-57%20rules-ab343b)](references/commands-and-audit-rubric.md#deterministic-57-rule-catalog-unm-01-to-unm-57)
 [![Python 3.8+ stdlib](https://img.shields.io/badge/runtime-Python%203.8%2B%20stdlib-151423)](scripts/detect_slop.py)
 [![SARIF 2.1.0](https://img.shields.io/badge/CI-SARIF%202.1.0-151423)](#github-action)
+[![skills.sh](https://img.shields.io/badge/skills.sh-unmistakable-151423)](https://www.skills.sh/antoniocardenas/unmistakable/unmistakable)
 [![GitHub stars](https://img.shields.io/github/stars/AntonioCardenas/unmistakable?style=flat)](https://github.com/AntonioCardenas/unmistakable/stargazers)
 
 Works with **Claude Code**, **Cursor**, **Grok Build**, **Codex CLI**, **Gemini CLI**, **GitHub Copilot**, **Windsurf**, **OpenCode**, and **Google Antigravity**.
 
-[What it does](#what-it-does) · [How to test it](#how-to-test-it) · [Install](#install) · [What it bans](#what-it-bans) · [Scanner](#the-scanner) · [GitHub Action](#github-action) · [Commands](#commands) · [SEO and GEO](#seo-and-geo) · [Articles](#articles-and-resources) · [FAQ](#faq)
+```bash
+npx skills add AntonioCardenas/unmistakable
+```
+
+[What it does](#what-it-does) · [See it in 30 seconds](#see-it-in-30-seconds) · [How to test it](#how-to-test-it) · [Install](#install) · [What it bans](#what-it-bans) · [Scanner](#the-scanner) · [GitHub Action](#github-action) · [Commands](#commands) · [FAQ](#faq)
 
 *Read this in other languages: [English](README.md), [Español](README.es.md) · Deep-dive articles: [English (Dev.to)](https://dev.to/turingsoracle/unmistakable-skill-offline-ai-ui-slop-scanner-design-system-1oai) · [Español (Dev.to)](https://dev.to/angularfirebase/unmistakable-skill-escaner-offline-anti-slop-y-diseno-ui-para-ia-38h4).*
 
@@ -29,6 +34,17 @@ Works with **Claude Code**, **Cursor**, **Grok Build**, **Codex CLI**, **Gemini 
 ## What it does
 
 A design skill that keeps coding agents away from generic AI-looking UI: no purple gradients, glows or glass cards. It also ships a 57-rule offline scanner that flags AI slop in your code before you ship. MIT, no API key, no network.
+
+## See it in 30 seconds
+
+```bash
+git clone https://github.com/AntonioCardenas/unmistakable.git
+cd unmistakable
+python3 scripts/detect_slop.py evals/fixtures/slop-landing.html
+python3 scripts/detect_slop.py evals/fixtures/unmistakable-landing.html
+```
+
+The first page is default agent output. The second is the same product built with this skill. Python 3.8+ and the standard library are enough.
 
 ## How to test it
 

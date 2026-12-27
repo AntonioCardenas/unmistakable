@@ -5,14 +5,19 @@
 # Unmistakable
 
 **Deja de publicar AI slop.**<br>
-Una skill de diseño para agentes de código que prohíbe los degradados morados, los brillos neón, las tarjetas de vidrio y los heros 50/50 que todo modelo genera por defecto, mantiene cada icono y gráfico en un mismo lenguaje visual, y lo demuestra con un escáner offline de 57 reglas.
+Una skill de diseño que aleja a los agentes de código de la UI genérica con aspecto de IA, más un escáner offline de 57 reglas que lo marca en tu código antes de publicar.
 
 [![CI](https://github.com/AntonioCardenas/unmistakable/actions/workflows/ci.yml/badge.svg)](https://github.com/AntonioCardenas/unmistakable/actions/workflows/ci.yml)
 [![Licencia: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![57 reglas](https://img.shields.io/badge/esc%C3%A1ner-57%20reglas-ab343b)](references/commands-and-audit-rubric.md)
 [![Python 3.8+ stdlib](https://img.shields.io/badge/runtime-Python%203.8%2B%20stdlib-151423)](scripts/detect_slop.py)
+[![skills.sh](https://img.shields.io/badge/skills.sh-unmistakable-151423)](https://www.skills.sh/antoniocardenas/unmistakable/unmistakable)
 
-Funciona con **Claude Code**, **Cursor**, **Codex CLI**, **Gemini CLI**, **GitHub Copilot**, **Windsurf**, **OpenCode** y **Google Antigravity**.
+Funciona con **Claude Code**, **Cursor**, **Grok Build**, **Codex CLI**, **Gemini CLI**, **GitHub Copilot**, **Windsurf**, **OpenCode** y **Google Antigravity**.
+
+```bash
+npx skills add AntonioCardenas/unmistakable
+```
 
 *Leer en otros idiomas: [English](README.md), [Español](README.es.md) · Artículos a fondo: [Español (Dev.to)](https://dev.to/angularfirebase/unmistakable-skill-escaner-offline-anti-slop-y-diseno-ui-para-ia-38h4) · [English (Dev.to)](https://dev.to/turingsoracle/unmistakable-skill-offline-ai-ui-slop-scanner-design-system-1oai).*
 
@@ -25,6 +30,17 @@ Funciona con **Claude Code**, **Cursor**, **Codex CLI**, **Gemini CLI**, **GitHu
 ## Qué hace
 
 Una skill de diseño que aleja a los agentes de código de la UI genérica con aspecto de IA: nada de degradados morados, brillos ni tarjetas de vidrio. También incluye un escáner offline de 57 reglas que marca el AI slop en tu código antes de publicar. MIT, sin clave de API y sin red.
+
+## Compruébalo en 30 segundos
+
+```bash
+git clone https://github.com/AntonioCardenas/unmistakable.git
+cd unmistakable
+python3 scripts/detect_slop.py evals/fixtures/slop-landing.html
+python3 scripts/detect_slop.py evals/fixtures/unmistakable-landing.html
+```
+
+La primera página es la salida por defecto de un agente. La segunda es el mismo producto hecho con esta skill. Basta Python 3.8+ y la librería estándar.
 
 ## Cómo probarlo
 

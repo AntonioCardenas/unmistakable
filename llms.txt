@@ -2,13 +2,14 @@
 
 > Unmistakable is an open-source agent skill (MIT) that stops coding agents from shipping generic AI-looking web interfaces. It bans default tells such as purple gradients, neon glows, glassmorphism, heavy shadows, eyebrow pills, 50/50 heroes, mixed icon sets, stock illustrations, and invented social proof, keeps every icon and micrographic in one graphic language from DESIGN.md, and enforces it with a 57-rule offline scanner (Python standard library, SARIF output, GitHub Action). It also generates living design systems and 1-page A4 brand books, and ships technical SEO plus GEO (AI answer-engine visibility) patterns.
 
-Works with Claude Code, Cursor, Codex CLI, Gemini CLI, GitHub Copilot, Windsurf, OpenCode, and Google Antigravity. Framework-agnostic: React, Next.js, Vue, Nuxt, SvelteKit, Astro, Angular, Tailwind CSS, and plain HTML/CSS.
+Works with Claude Code, Cursor, Grok Build, Codex CLI, GitHub Copilot, Windsurf, OpenCode, and Google Antigravity. Framework-agnostic: React, Next.js, Vue, Nuxt, SvelteKit, Astro, Angular, Tailwind CSS, and plain HTML/CSS.
 
 ## Install
 
 - Skills CLI: `npx skills add AntonioCardenas/unmistakable`
 - Claude Code: `/plugin marketplace add AntonioCardenas/unmistakable` then `/plugin install unmistakable@unmistakable`
 - Git: `git clone https://github.com/AntonioCardenas/unmistakable ~/.claude/skills/unmistakable`
+- Grok Build: `grok plugin marketplace add AntonioCardenas/unmistakable` then `grok plugin install unmistakable --trust`
 - GitHub Action: `uses: AntonioCardenas/unmistakable@v1` with `path` and `fail-on` inputs
 
 ## Docs

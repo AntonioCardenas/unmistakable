@@ -1,7 +1,7 @@
 {
   "name": "unmistakable",
   "version": "1.2.1",
-  "description": "Anti-slop frontend design skill for coding agents: bans purple gradients, neon glows, glass cards, and mixed icon sets, with a 57-rule offline SARIF scanner, living HTML + A4 PDF design systems, and technical SEO + GEO.",
+  "description": "Stop shipping AI-looking UI. Design skill and 57-rule offline scanner for coding agents. MIT, no API key, no network.",
   "license": "MIT",
   "author": {
     "name": "Antonio Cardenas",
