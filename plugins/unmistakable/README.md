@@ -8,7 +8,7 @@ Works across React, Next.js, Vue, Nuxt, SvelteKit, Astro, Angular, Solid, Web Co
 
 ## What it does
 
-A design skill that keeps coding agents away from generic AI-looking UI: no purple gradients, glows or glass cards. It also ships a 57-rule offline scanner that flags AI slop in your code before you ship. MIT, no API key, no network.
+A design skill that keeps coding agents away from generic AI-looking UI: no purple gradients, glows or glass cards. It also ships a 62-rule offline scanner that flags AI slop in your code before you ship. MIT, no API key, no network.
 
 ## How to test it
 
@@ -30,7 +30,7 @@ This Claude plugin package is instructions only. The scanner scripts live in the
 - **Living design systems and 1-page A4 brand books:** Extracts verified colors, fonts, logos, and tokens from a URL, screenshot, or codebase into `PRODUCT.md`, `DESIGN.md`, `design/tokens.css`, a self-contained `design/design-system.html` specimen, and a print-calibrated single-page `design/brand-book-a4.html`.
 - **Production hardening and accessibility:** Applies WCAG 2.2 AA semantics, Core Web Vitals floors (`LCP < 2.5s`, `INP < 200ms`, `CLS < 0.1`), `min-width: 0` overflow guards, `16px` mobile inputs, RTL logical properties, Arabic script fidelity, and pointer-gesture cancellation.
 - **Technical SEO and AI GEO:** Builds initial-HTML truth, semantic landmarks, validated Schema.org JSON-LD (`@context`, `@graph`), answer-first citable passages, AI crawler access rules, sitemaps, and `llms.txt`.
-- **57 deterministic review rules and 18 ship-readiness gates:** Evaluates UI code against rules `UNM-01` through `UNM-57`, a 24-point Audit Health Score across 6 dimensions, the 60-second slop review, and 18 production readiness checks.
+- **62 deterministic review rules and 18 ship-readiness gates:** Evaluates UI code against rules `UNM-01` through `UNM-62`, a 24-point Audit Health Score across 6 dimensions, the 60-second slop review, and 18 production readiness checks.
 
 ## Commands
 

@@ -48,7 +48,8 @@ Resting cards, buttons, inputs, sections, and images get no shadow. No shadow is
 | Blurred orbs and aurora blobs behind the hero | Atmosphere without content, identical across templates | Real imagery, a committed color field, or nothing | `UNM-46` |
 | Slate `#0f172a` ground with a neon accent as the "dark mode" | Tailwind slate-900 plus glow is the developer-tool uniform | Dark neutrals tinted from the brand hue (OKLCH chroma `0.01-0.02`) | review |
 | Cream ground, terracotta accent, italic display serif | The other half of the model's taste prior ("warm", "editorial", "craft") | Palette derived from the subject's physical scene | review |
-| Low-contrast gray copy (`#9ca3af` on white is `2.5:1`; `#64748b` on `#0f172a` is under `4:1`) | Looks calm in a mockup, fails WCAG and sunlight | Body and placeholder text `>= 4.5:1`; tint muted text from the ground's hue | review (audit) |
+| Low-contrast gray copy (`#9ca3af` on white is `2.5:1`; `#64748b` on `#0f172a` is under `4:1`) | Looks calm in a mockup, fails WCAG and sunlight | Body and placeholder text `>= 4.5:1`; tint muted text from the ground's hue | `UNM-58` |
+| Gray text on a chromatic fill (`text-slate-400` on `bg-blue-600`) | Mid-gray looks "designed" in a mockup and fails on the actual colored surface | Near-white or near-black text on colored fills | `UNM-59` |
 | Pure `#000` ground with pure `#fff` text | Halation and eye strain on long reads | Off-black and off-white tinted toward the brand hue | review |
 | Grain or noise overlay on every surface | Texture used as filler | Texture only when it is the material (paper, film, stone) | review |
 
@@ -57,7 +58,7 @@ Resting cards, buttons, inputs, sections, and images get no shadow. No shadow is
 | Tell | Why it reads as default | Do instead | Rule |
 |---|---|---|---|
 | `50/50` split hero: copy left, mockup right, two buttons, stat strip below | The single most generated hero layout | Visitor-Mode opening from `SKILL.md` (monumental type, full-bleed stage, or straight into the workspace) | review |
-| Three-column grid of icon-in-a-rounded-square feature cards | Template rhythm; the icons carry no information | Proof instruments: a live demo, a spec `<dl>`, a comparison `<table>`, an annotated screenshot | review |
+| Three-column grid of icon-in-a-rounded-square feature cards | Template rhythm; the icons carry no information | Proof instruments: a live demo, a spec `<dl>`, a comparison `<table>`, an annotated screenshot | `UNM-61` |
 | Bento grid as the default features layout | Trend copy; unequal tiles with no reason for their sizes | Use only when content has genuinely unequal weight | review |
 | Fake product UI in a floating, tilted card or browser frame with traffic-light dots | Simulated proof | Real screenshots or a working interactive stage | review |
 | Every section is a centered `<h2>`, gray subtitle, and grid | Monotone pacing from top to footer | Alternate full-bleed stages, `7/5` editorial splits, tables, and quiet reading passages | review |
@@ -74,7 +75,7 @@ Resting cards, buttons, inputs, sections, and images get no shadow. No shadow is
 |---|---|---|---|
 | Pill eyebrow above the `<h1>` ("NEW · AI-POWERED") | The most common generated hero ornament | Start the section with the heading | `UNM-01` |
 | Tracked-out ALL CAPS micro labels | Fakes sophistication while hurting legibility | Sentence case, weight `500-600`, muted token color | `UNM-17` |
-| Inter or `system-ui` as the display face by reflex | Zero point of view at the largest size on the page | A display face chosen for the subject; body face for legibility | review |
+| Inter or `system-ui` as the display face by reflex | Zero point of view at the largest size on the page | A display face chosen for the subject; body face for legibility | `UNM-60` |
 | More than two families, or a decorative third mono for numbers | Typographic noise | Two families max; `font-variant-numeric: tabular-nums` | `UNM-13` |
 | Eight or more font sizes | No scale, just adjustments | Three body steps below the display size | `UNM-14` |
 | Micro text below `12px` | Unreadable on real devices | `>= 13px` above the fold, `12px` absolute floor | `UNM-15` |
@@ -132,6 +133,7 @@ The "nobody reviewed this" tells. Each is small; together they are why generated
 |---|---|---|---|
 | Radius drift: `6px`, `8px`, `12px`, `16px`, `20px`, `24px` on one screen | Each component was styled in isolation | Three radius tokens plus `none` and `full` | `UNM-48` |
 | Off-grid spacing (`13px`, `17px`, `37px`, `p-[13px]`) | Eyeballed nudges instead of a scale | 4px-based spacing tokens | `UNM-49` |
+| Cramped padding under `8px` on a button or card | Labels sit flush against the edge | At least `8px` padding on every side of controls and cards | `UNM-62` |
 | `z-index: 9999` | Escalation instead of a layering model | Named scale: `--z-header`, `--z-overlay`, `--z-toast` | `UNM-49` |
 | Raw hex values scattered through components | No token layer, so themes drift | Semantic `--color-*` tokens | `UNM-30` |
 | Icon stroke weights or sizes drifting across one screen | Assembled from several sources | `--stroke-icon` and three `--icon-*` sizes | `UNM-54` |
@@ -162,7 +164,7 @@ Run this on the first viewport before calling any UI done. Add one point per yes
 9. Is anything moving that the user did not touch?
 10. Are there more than three corner radii or more than five font sizes on screen?
 
-**0-1:** ship. **2-3:** run `/unmistakable deslop`. **4+:** go back to the Direction Contract with `/unmistakable shape`. Then audit `<target>` against all 57 deterministic rules (`UNM-01` to `UNM-57`) in `references/commands-and-audit-rubric.md` (or use the optional offline CI/SARIF runner from [github.com/AntonioCardenas/unmistakable](https://github.com/AntonioCardenas/unmistakable)).
+**0-1:** ship. **2-3:** run `/unmistakable deslop`. **4+:** go back to the Direction Contract with `/unmistakable shape`. Then audit `<target>` against all 62 deterministic rules (`UNM-01` to `UNM-62`) in `references/commands-and-audit-rubric.md` (or use the optional offline CI/SARIF runner from [github.com/AntonioCardenas/unmistakable](https://github.com/AntonioCardenas/unmistakable)).
 
 ## Legitimate exceptions and waivers
 

@@ -43,7 +43,7 @@ Before writing UI code for a new surface or redesign, record a compact ~150-word
 - **FIRST VIEWPORT:** Exact opening composition, scale, and primary action placement.
 - **STATES & A11Y:** Loading, empty, error, hover, `:focus-visible`, and `prefers-reduced-motion` behavior.
 - **SEO & GEO:** Primary entity, single `<h1>` intent, Schema.org type, and answer-first proof structure (mark `N/A - authenticated workspace` for private app screens).
-- **FINISH:** Exit criteria: `0` P0/P1 findings across the 57 deterministic rules (`UNM-01` to `UNM-57`), token synchronization in `DESIGN.md`, and verified desktop + mobile viewports.
+- **FINISH:** Exit criteria: `0` P0/P1 findings across the 62 deterministic rules (`UNM-01` to `UNM-62`), token synchronization in `DESIGN.md`, and verified desktop + mobile viewports.
 
 ## Color beyond beige and neon purple
 

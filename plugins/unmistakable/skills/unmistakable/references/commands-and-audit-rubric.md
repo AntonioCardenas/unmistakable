@@ -1,13 +1,13 @@
-# Commands Playbook, Audit Rubric, and 57-Rule Anti-Slop Catalog
+# Commands Playbook, Audit Rubric, and 62-Rule Anti-Slop Catalog
 
-Execution guide for all 20 `/unmistakable` commands, the 24-point Technical Audit Health Score (`0-4` across 6 dimensions), the 18 ship-readiness gates, and the 57 deterministic rules (`UNM-01` to `UNM-57`) applied directly during authoring and auditing (also available as an optional offline SARIF CLI in [github.com/AntonioCardenas/unmistakable](https://github.com/AntonioCardenas/unmistakable)).
+Execution guide for all 20 `/unmistakable` commands, the 24-point Technical Audit Health Score (`0-4` across 6 dimensions), the 18 ship-readiness gates, and the 62 deterministic rules (`UNM-01` to `UNM-62`) applied directly during authoring and auditing (also available as an optional offline SARIF CLI in [github.com/AntonioCardenas/unmistakable](https://github.com/AntonioCardenas/unmistakable)).
 
 ## Contents
 - Command execution playbooks
 - Technical audit rubric (24-point health score)
 - Critique rubric (UX and visual direction review)
 - Foundations roadmap (18 ship-readiness gates)
-- Deterministic 57-rule catalog (UNM-01 to UNM-57)
+- Deterministic 62-rule catalog (UNM-01 to UNM-62)
 
 ## Command execution playbooks
 
@@ -19,7 +19,7 @@ Execution guide for all 20 `/unmistakable` commands, the 24-point Technical Audi
 
 ### Build & Steer
 - **`shape [feature]`:** Plan UX flow, Visitor Mode, state matrix, and the 6-block Direction Contract before writing code; stop for user confirmation on ambiguous product calls.
-- **`build [target]`:** Execute Workflow A in `SKILL.md` end-to-end: Direction Contract, semantic landmarks, 3-tier tokens, 2-family / 3-size typography, all 5 interactive states, SEO/GEO markup, and clean verification against all 57 deterministic rules (`UNM-01` to `UNM-57`).
+- **`build [target]`:** Execute Workflow A in `SKILL.md` end-to-end: Direction Contract, semantic landmarks, 3-tier tokens, 2-family / 3-size typography, all 5 interactive states, SEO/GEO markup, and clean verification against all 62 deterministic rules (`UNM-01` to `UNM-62`).
 - **`typeset [target]`:** Collapse drifted font sizes into at most 3 body steps, cap families at 2 (`tabular-nums` for numbers), enforce `45ch-68ch` prose measure, apply `text-wrap: balance` / `pretty`, and set `>= 16px` on form inputs.
 - **`layout [target]`:** Diagnose reading order with the squint test; replace nested card cages with proximity spacing and `1px` dividers, enforce `min-width: 0` on flex/grid children, and vary section composition below the fold.
 - **`colorize [target]`:** Introduce intentional color hierarchy from `DESIGN.md` (`Restrained`, `Committed`, or `Color-Blocked`), tint secondary neutrals from the canvas hue, and fix every `< 4.5:1` contrast pair.
@@ -28,16 +28,16 @@ Execution guide for all 20 `/unmistakable` commands, the 24-point Technical Audi
 - **`bolder [target]`:** Amplify timid, generic layouts: commit to monumental hero typography, edge-to-edge imagery or live interactive stages, stronger scale contrast, and decisive surface fields while preserving product copy truth.
 - **`quieter [target]`:** Calm visually noisy screens: remove competing accent colors, decorative glows, redundant borders, and gratuitous motion so primary content and controls breathe.
 - **`distill [target]`:** Strip non-essential sections, duplicate CTAs, pre-heading eyebrows, decorative badges, and filler prose until every remaining element earns its pixels.
-- **`deslop [target]`:** Remove the tells in `references/anti-patterns.md`. Score the 60-second slop review and check `<target>` against all 57 deterministic rules (`UNM-01` to `UNM-57`), then fix at the token and component layer in this order: (1) light and depth: gradients, glows, glass, heavy shadows, and blobs become solid surface tokens, `1px` borders, and one `--shadow-overlay` for floating layers; (2) a stock purple accent becomes an accent derived from `DESIGN.md` (propose two options when no brand exists); (3) layout tells such as the `50/50` hero and icon-card grids; (4) copy: filler phrases rewritten, invented numbers, ratings, and logos deleted, never replaced with new inventions; (5) idle motion; (6) radius, spacing, and `z-index` drift. Re-verify until `UNM-01` to `UNM-12` and `UNM-41` to `UNM-50` are clean or waived with a reason, and report the tell count before and after.
+- **`deslop [target]`:** Remove the tells in `references/anti-patterns.md`. Score the 60-second slop review and check `<target>` against all 62 deterministic rules (`UNM-01` to `UNM-62`), then fix at the token and component layer in this order: (1) light and depth: gradients, glows, glass, heavy shadows, and blobs become solid surface tokens, `1px` borders, and one `--shadow-overlay` for floating layers; (2) a stock purple accent becomes an accent derived from `DESIGN.md` (propose two options when no brand exists); (3) layout tells such as the `50/50` hero and icon-card grids; (4) copy: filler phrases rewritten, invented numbers, ratings, and logos deleted, never replaced with new inventions; (5) idle motion; (6) radius, spacing, and `z-index` drift. Re-verify until `UNM-01` to `UNM-12` and `UNM-41` to `UNM-50` are clean or waived with a reason, and report the tell count before and after.
 
 ### Evaluate, Harden & Ship
-- **`audit [target]`:** Check `<target>` against all 57 deterministic rules (`UNM-01` to `UNM-57`), inspect source and rendered states, and output the 24-point Audit Health Score report below without modifying files.
-- **`critique [target]`:** Evaluate visual authority, mode alignment, focal hierarchy, copy clarity, and anti-slop originality; deliver the top 3 highest-leverage design changes before minor polish notes.
+- **`audit [target]`:** Check `<target>` against all 62 deterministic rules (`UNM-01` to `UNM-62`), inspect source and rendered states, and output the 24-point Audit Health Score report below without modifying files.
+- **`critique [target]`:** Lead with the single biggest issue, then evaluate visual authority, mode alignment, focal hierarchy, copy clarity, and anti-slop originality; deliver the top 3 highest-leverage design changes before minor polish notes.
 - **`harden [target]`:** Apply `references/production-hardening.md`: long-text truncation/wrapping, RTL logical properties, Arabic ZWNJ and `Intl` formatting, network/API error recovery, concurrency locks, and pointer-gesture cancellation.
 - **`optimize [target]`:** Fix Core Web Vitals (`LCP < 2.5s`, `INP < 200ms`, `CLS < 0.1`), eager hero `fetchpriority="high"`, image `width`/`height`/`aspect-ratio`, font `size-adjust`, and below-fold `content-visibility: auto`.
 - **`seo [target]`:** Apply `references/seo-and-geo-patterns.md`: single `<h1>`, semantic landmarks, canonical + OpenGraph `1200x630`, validated Schema.org JSON-LD, answer-first lead blocks, semantic `<table>`/`<dl>`, and `llms.txt`.
 - **`foundations [id]`:** Evaluate all 18 ship-readiness gates below against `<project-root>` to display the 18-item ship roadmap, or pass `<id>` to fix one specific item and re-verify.
-- **`polish [target]`:** Final pre-ship pass: clear all 57 rule findings (`UNM-01` to `UNM-57`), theme browser surfaces (`::selection`, `:focus-visible`, `caret-color`, `scrollbar-color`), verify `1440x900` and `390x844` renders, and confirm `0` P0/P1 defects.
+- **`polish [target]`:** Final pre-ship pass: clear all 62 rule findings (`UNM-01` to `UNM-62`), theme browser surfaces (`::selection`, `:focus-visible`, `caret-color`, `scrollbar-color`), verify `1440x900` and `390x844` renders, and confirm `0` P0/P1 defects.
 
 ## Technical audit rubric (24-point health score)
 
@@ -71,7 +71,7 @@ Run `/unmistakable critique` independent of mechanical linter noise first, answe
 Evaluate these 18 production gates directly against `<project-root>` (`checked`, `failing`, or `not_applicable`; an optional offline CLI runner is also available in [github.com/AntonioCardenas/unmistakable](https://github.com/AntonioCardenas/unmistakable)):
 1. `secrets-out-of-repo` - No private keys or live secret values tracked in repo files (never echo a detected secret value).
 2. `design-tokens` - Semantic CSS custom properties (`--color-*` or `@theme`) defined and consumed via `var()`.
-3. `no-ai-slop-patterns` - Zero `P0`/`P1` anti-slop or accessibility errors across rules `UNM-01` to `UNM-57`.
+3. `no-ai-slop-patterns` - Zero `P0`/`P1` anti-slop or accessibility errors across rules `UNM-01` to `UNM-62`.
 4. `reduced-motion-guard` - Animations/transitions paired with `@media (prefers-reduced-motion: reduce)`.
 5. `semantic-landmarks` - `<main>`, `<header>`/`<nav>`, and sequential `<h1>` structure present on web entry templates.
 6. `not-found-route` - Custom 404 route (`not-found.tsx`, `404.astro`, `+error.svelte`, `error.vue`, `404.html`, or wildcard route).
@@ -88,9 +88,9 @@ Evaluate these 18 production gates directly against `<project-root>` (`checked`,
 17. `ai-search-crawlers` - A static robots.txt does not fully block search or AI answer agents (`Googlebot`, `Bingbot`, `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`); training-only crawlers may be blocked.
 18. `icon-system` - Exactly one icon family across source imports and `package.json` (outline and solid variants of one family count once; `react-icons` sub-packages count separately).
 
-## Deterministic 57-rule catalog (UNM-01 to UNM-57)
+## Deterministic 62-rule catalog (UNM-01 to UNM-62)
 
-Apply these 57 rules directly across markup, stylesheets, inline styles, JSX style objects, and Tailwind utilities during authoring and auditing (for automated CI/SARIF enforcement, see the optional offline runner at [github.com/AntonioCardenas/unmistakable](https://github.com/AntonioCardenas/unmistakable)). Suppress a verified intentional exception on one line or file with `<!-- unmistakable-disable UNM-XX: reason -->` or `/* unmistakable-disable UNM-XX: reason */`.
+Apply these 62 rules directly across markup, stylesheets, inline styles, JSX style objects, and Tailwind utilities during authoring and auditing (for automated CI/SARIF enforcement, see the optional offline runner at [github.com/AntonioCardenas/unmistakable](https://github.com/AntonioCardenas/unmistakable)). Suppress a verified intentional exception on one line or file with `<!-- unmistakable-disable UNM-XX: reason -->` or `/* unmistakable-disable UNM-XX: reason */`.
 
 | ID | Sev | Scope | Rule Summary |
 |---|---|---|---|
@@ -151,3 +151,8 @@ Apply these 57 rules directly across markup, stylesheets, inline styles, JSX sty
 | `UNM-55` | P2 | Icons | Hardcoded hex/rgb/hsl `fill`, `stroke`, or `color` inside an icon SVG or icon component (logos and flags exempt) |
 | `UNM-56` | P2 | Icons | Imports from more than one icon family in one file (`react-icons` sub-packages count separately) |
 | `UNM-57` | P2 | Slop | Stock illustration pack reference (unDraw, Storyset, Humaaans, DrawKit, Open Peeps, ManyPixels, Blush) |
+| `UNM-58` | P1 | A11y | Hardcoded text/background pair below WCAG AA contrast (`4.5:1` body, `3:1` large text) |
+| `UNM-59` | P1 | A11y | Gray Tailwind text (`text-slate-400`, `text-gray-400`) on a chromatic background in the same element |
+| `UNM-60` | P2 | Type | Inter, Roboto, Arial, Helvetica, or `system-ui` used as the display face |
+| `UNM-61` | P2 | Slop | Rounded-square icon tile perched above a feature heading |
+| `UNM-62` | P2 | Sloppy | Cramped padding under `8px` on a button or card |
