@@ -52,6 +52,8 @@ This plugin packages the full skill and all 7 reference playbooks for Claude Cod
 
 ## Privacy and data handling
 
+Full policy: [PRIVACY.md](PRIVACY.md). Terms: [TERMS.md](TERMS.md).
+
 This plugin is instructions only: one skill and seven Markdown reference files. It ships no scripts, executables, hooks, or MCP servers, and it runs nothing on its own.
 
 - **Personal data:** none collected or stored. No account, analytics, or telemetry.

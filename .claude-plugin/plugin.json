@@ -9,6 +9,10 @@
   "homepage": "https://github.com/AntonioCardenas/unmistakable",
   "repository": "https://github.com/AntonioCardenas/unmistakable",
   "license": "MIT",
+  "documentationUrl": "https://github.com/AntonioCardenas/unmistakable",
+  "supportUrl": "https://github.com/AntonioCardenas/unmistakable/issues",
+  "privacyPolicyUrl": "https://github.com/AntonioCardenas/unmistakable/blob/main/plugins/unmistakable/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/AntonioCardenas/unmistakable/blob/main/plugins/unmistakable/TERMS.md",
   "skills": "./",
   "keywords": [
     "agent-skills",
