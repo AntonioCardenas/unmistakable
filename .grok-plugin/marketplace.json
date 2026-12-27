@@ -1,6 +1,6 @@
 {
   "name": "unmistakable",
-  "description": "Anti-slop frontend design skill for coding agents, with a 57-rule offline scanner.",
+  "description": "Anti-slop frontend design skill for coding agents, with a 62-rule offline scanner.",
   "owner": {
     "name": "Antonio Cardenas",
     "url": "https://github.com/AntonioCardenas"
@@ -9,9 +9,9 @@
     {
       "name": "unmistakable",
       "source": "./",
-      "description": "Design, audit, and ship web interfaces without AI slop: no purple gradients, glows, glass cards, or mixed icon sets. Includes a 57-rule offline scanner.",
+      "description": "Design, audit, and ship web interfaces without AI slop: no purple gradients, glows, glass cards, or mixed icon sets. Includes a 62-rule offline scanner.",
       "category": "development",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "author": {
         "name": "Antonio Cardenas"
       },

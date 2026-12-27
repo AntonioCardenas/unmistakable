@@ -5,11 +5,11 @@
 # Unmistakable
 
 **Deja de publicar AI slop.**<br>
-Una skill de diseño que aleja a los agentes de código de la UI genérica con aspecto de IA, más un escáner offline de 57 reglas que lo marca en tu código antes de publicar.
+Una skill de diseño que aleja a los agentes de código de la UI genérica con aspecto de IA, más un escáner offline de 62 reglas que lo marca en tu código antes de publicar.
 
 [![CI](https://github.com/AntonioCardenas/unmistakable/actions/workflows/ci.yml/badge.svg)](https://github.com/AntonioCardenas/unmistakable/actions/workflows/ci.yml)
 [![Licencia: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![57 reglas](https://img.shields.io/badge/esc%C3%A1ner-57%20reglas-ab343b)](references/commands-and-audit-rubric.md)
+[![62 reglas](https://img.shields.io/badge/esc%C3%A1ner-62%20reglas-ab343b)](references/commands-and-audit-rubric.md)
 [![Python 3.8+ stdlib](https://img.shields.io/badge/runtime-Python%203.8%2B%20stdlib-151423)](scripts/detect_slop.py)
 [![skills.sh](https://img.shields.io/badge/skills.sh-unmistakable-151423)](https://www.skills.sh/antoniocardenas/unmistakable/unmistakable)
 
@@ -23,13 +23,13 @@ npx skills add AntonioCardenas/unmistakable
 
 </div>
 
-![Lámina de comparación dibujada a mano sobre papel milimetrado. Panel izquierdo, Default slop, 55 hallazgos: hero 50/50 con píldora, dos botones píldora y tres tarjetas con icono, tachados en rojo. Panel derecho, Unmistakable, 0 hallazgos: jerarquía tipográfica, corte técnico con cotas y tabla de especificaciones.](assets/before-after.png)
+![Lámina de comparación dibujada a mano sobre papel milimetrado. Panel izquierdo, Default slop, 59 hallazgos: hero 50/50 con píldora, dos botones píldora y tres tarjetas con icono, tachados en rojo. Panel derecho, Unmistakable, 0 hallazgos: jerarquía tipográfica, corte técnico con cotas y tabla de especificaciones.](assets/before-after.png)
 
-<sub><strong>Sin Unmistakable vs. Con Unmistakable (Without Unmistakable vs. With Unmistakable):</strong> Ilustración de las dos páginas de <a href="evals/fixtures/">evals/fixtures/</a>: mismo producto y mismos datos, construidos como lo hace un agente por defecto (55 hallazgos) y con esta skill (0 hallazgos). Los conteos son reales; ejecuta el escáner en ambas.</sub>
+<sub><strong>Sin Unmistakable vs. Con Unmistakable (Without Unmistakable vs. With Unmistakable):</strong> Ilustración de las dos páginas de <a href="evals/fixtures/">evals/fixtures/</a>: mismo producto y mismos datos, construidos como lo hace un agente por defecto (59 hallazgos) y con esta skill (0 hallazgos). Los conteos son reales; ejecuta el escáner en ambas.</sub>
 
 ## Qué hace
 
-Una skill de diseño que aleja a los agentes de código de la UI genérica con aspecto de IA: nada de degradados morados, brillos ni tarjetas de vidrio. También incluye un escáner offline de 57 reglas que marca el AI slop en tu código antes de publicar. MIT, sin clave de API y sin red.
+Una skill de diseño que aleja a los agentes de código de la UI genérica con aspecto de IA: nada de degradados morados, brillos ni tarjetas de vidrio. También incluye un escáner offline de 62 reglas que marca el AI slop en tu código antes de publicar. MIT, sin clave de API y sin red.
 
 ## Compruébalo en 30 segundos
 
@@ -64,7 +64,7 @@ Unmistakable le da al agente reglas de criterio que puede seguir y un escáner c
 - **Un solo lenguaje gráfico:** iconos, marcadores, divisores, gráficos pequeños, ilustraciones y tarjetas sociales salen de un inventario de motivos en `DESIGN.md`, con un solo trazo, una sola familia de iconos y colores del tema. Nada que el sistema de diseño no pueda nombrar.
 - **Profundidad plana y honesta:** bordes de `1px` y escalones de superficie en lugar de brillos, degradados, vidrio y sombras apiladas. Un único token de sombra neutra para lo que realmente flota.
 - **Cero datos inventados:** nada de cifras de usuarios, valoraciones, testimonios o logos fabricados.
-- **Pruebas, no adjetivos:** 57 reglas deterministas, 18 compuertas de lanzamiento, salida SARIF y una GitHub Action. Solo librería estándar de Python.
+- **Pruebas, no adjetivos:** 62 reglas deterministas, 18 compuertas de lanzamiento, salida SARIF y una GitHub Action. Solo librería estándar de Python.
 - **SEO y GEO integrados:** JSON-LD válido, párrafos que los motores de respuesta citan, un robots.txt que mantiene la búsqueda con IA y excluye el entrenamiento, y una guía honesta sobre `llms.txt`.
 
 ## Instalación
@@ -156,7 +156,7 @@ python3 scripts/check_foundations.py .                   # 18 compuertas de lanz
 ## Preguntas frecuentes
 
 ### ¿Qué es Unmistakable?
-Unmistakable es una skill open-source (MIT) que enseña a los agentes de código a construir interfaces web con una dirección visual propia en lugar del aspecto genérico de IA. Incluye un escáner offline de 57 reglas, 18 compuertas de lanzamiento, generadores de sistemas de diseño y brand books A4, y patrones de SEO técnico y GEO.
+Unmistakable es una skill open-source (MIT) que enseña a los agentes de código a construir interfaces web con una dirección visual propia en lugar del aspecto genérico de IA. Incluye un escáner offline de 62 reglas, 18 compuertas de lanzamiento, generadores de sistemas de diseño y brand books A4, y patrones de SEO técnico y GEO.
 
 ### ¿Funciona con React, Next.js, Astro, Vue, Svelte, Angular y Tailwind?
 Sí. Los tokens son CSS Custom Properties estándar y el escáner lee `.tsx`, `.jsx`, `.vue`, `.svelte`, `.astro`, `.html`, `.css` y `.scss`, incluidas las clases de Tailwind.

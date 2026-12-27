@@ -1,7 +1,7 @@
 {
   "name": "unmistakable",
-  "version": "1.2.1",
-  "description": "Stop shipping AI-looking UI. Design skill and 57-rule offline scanner for coding agents. MIT, no API key, no network.",
+  "version": "1.3.0",
+  "description": "Stop shipping AI-looking UI. Design skill and 62-rule offline scanner for coding agents. MIT, no API key, no network.",
   "license": "MIT",
   "author": {
     "name": "Antonio Cardenas",

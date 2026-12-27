@@ -43,7 +43,7 @@ Checklist (`robonuggets/skill-creator-plus/references/audit-checklist.md`): **36
 | SC1 Solve, don't defer | Pass | All 3 scripts handle missing files/browsers cleanly with `0`/`1`/`2` exit codes | - |
 | SC2 No voodoo constants | Pass | Every constant in `scripts/*.py` has an inline comment stating its reason | - |
 | SC3 Run or read is explicit | Pass | `SKILL.md:122-125` explicitly says `Run python3 scripts/...` | - |
-| SC4 Errors that help | Pass | Every `UNM-01..57` finding prints `Fix:` remediation; `check_foundations.py` prints valid gate IDs | - |
+| SC4 Errors that help | Pass | Every `UNM-01..62` finding prints `Fix:` remediation; `check_foundations.py` prints valid gate IDs | - |
 | SC5 Packages listed / stdlib only | Pass | Python 3.8+ standard library only (`0` external imports) | - |
 | NM1 Not too prescriptive | Pass | Avoids basic HTML/CSS tutorials; specifies only non-default craft and anti-slop invariants | - |
 | NM2 No reasoning echo | Pass | Validator: `0` chain-of-thought extraction prompts | - |

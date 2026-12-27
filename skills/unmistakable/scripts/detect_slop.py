@@ -2,7 +2,7 @@
 """Deterministic anti-slop, sloppy-UI, accessibility, Core Web Vitals, and SEO/GEO scanner.
 
 Scans HTML, JSX, TSX, Vue, Svelte, Astro, Angular templates, and CSS/SCSS files
-for 57 common AI-slop, micrographic, craft, accessibility, performance, and search-readiness
+for 62 common AI-slop, micrographic, craft, accessibility, performance, and search-readiness
 defects. Uses Python 3.8+ standard library only - zero external dependencies or API keys.
 
 Exit codes:
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Set, Tuple
 
-VERSION = "1.2.1"
+VERSION = "1.3.0"
 
 # ---------------------------------------------------------------------------
 # Named constants with explicit engineering rationale (no voodoo numbers).
@@ -104,6 +104,15 @@ SPACING_NUDGE_MAX_PX = 2.0
 
 # z-index at or above this value is escalation ("z-index: 9999"), not a layering scale (UNM-49).
 Z_INDEX_ESCALATION = 999
+
+# WCAG 2.2 AA contrast floors (UNM-58).
+CONTRAST_BODY_MIN = 4.5
+CONTRAST_LARGE_MIN = 3.0
+LARGE_TEXT_PX = 24.0
+LARGE_BOLD_TEXT_PX = 18.66
+
+# Padding below this on a button or card crowds the label against the edge (UNM-62).
+CRAMPED_PADDING_MAX_PX = 8.0
 
 # SVGs up to this box (px or viewBox units) are icons; larger ones are diagrams or illustrations (UNM-54, UNM-55).
 ICON_MAX_BOX = 48.0
@@ -221,6 +230,11 @@ RULES: List[Dict[str, str]] = [
     {"id": "UNM-55", "sev": "P2", "cat": "Icons", "desc": "Hardcoded color inside an icon SVG or icon component (not currentColor or a token)", "fix": "Use fill=\"none\" stroke=\"currentColor\" (or fill=\"currentColor\") so icons inherit text tokens and follow dark mode."},
     {"id": "UNM-56", "sev": "P2", "cat": "Icons", "desc": "Mixed icon families in one file (e.g. lucide + react-icons, or react-icons/fa + react-icons/md)", "fix": "Name one icon family in DESIGN.md and replace or redraw the outliers on its grid and stroke."},
     {"id": "UNM-57", "sev": "P2", "cat": "Slop", "desc": "Stock illustration pack (unDraw, Storyset, Humaaans, DrawKit, Open Peeps, ManyPixels)", "fix": "Build spot art from the DESIGN.md motif inventory with the icon stroke tokens, or show the real product."},
+    {"id": "UNM-58", "sev": "P1", "cat": "A11y", "desc": "Hardcoded text/background pair below WCAG AA contrast", "fix": "Raise body and placeholder text to >= 4.5:1 (>= 3:1 for large text) and tint muted copy from the ground hue instead of mid-gray."},
+    {"id": "UNM-59", "sev": "P1", "cat": "A11y", "desc": "Gray text on a chromatic background in the same element", "fix": "Use near-white or near-black text on colored fills; gray-on-color fails contrast and reads as an unreviewed default."},
+    {"id": "UNM-60", "sev": "P2", "cat": "Type", "desc": "Default Inter, Roboto, Arial, or system-ui used as the display face", "fix": "Keep a legible body face if needed, and set h1/h2 in a display face chosen for the subject, or waive when the brand pins the default."},
+    {"id": "UNM-61", "sev": "P2", "cat": "Slop", "desc": "Rounded-square icon tile perched above a feature heading", "fix": "Replace icon-card trios with a proof instrument: a live demo, spec list, comparison table, or annotated screenshot."},
+    {"id": "UNM-62", "sev": "P2", "cat": "Sloppy", "desc": "Cramped padding on a button or card (under 8px)", "fix": "Give controls and cards at least 8px of padding on every side so labels are not flush with the edge."},
 ]
 
 RULE_MAP: Dict[str, Dict[str, str]] = {r["id"]: r for r in RULES}
@@ -324,6 +338,60 @@ TW_ARBITRARY_SPACING_RE = re.compile(
     r"(?<![\w-])-?(?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y|inset|inset-x|inset-y|top|right|bottom|left)-\[(\d*\.?\d+)px\]"
 )
 TW_Z_RE = re.compile(r"(?<![\w-])z-\[(\d+)\]")
+TW_GRAY_TEXT_RE = re.compile(
+    r"(?<![\w-])(?:[a-z-]+:)*text-(?:slate|gray|zinc|neutral|stone)-(?:300|400|500)(?![\w-])"
+)
+TW_CHROMATIC_BG_RE = re.compile(
+    r"(?<![\w-])(?:[a-z-]+:)*bg-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:400|500|600|700)(?![\w/-])"
+)
+TW_TEXT_COLOR_RE = re.compile(
+    r"(?<![\w-])(?:[a-z-]+:)*text-(?:(white|black)|((?:slate|gray|zinc|neutral|stone)-(?:50|100|200|300|400|500|600|700|800|900|950))|\[(#[0-9a-fA-F]{3,8})\])(?![\w-])"
+)
+TW_BG_COLOR_RE = re.compile(
+    r"(?<![\w-])(?:[a-z-]+:)*bg-(?:(white|black)|((?:slate|gray|zinc|neutral|stone)-(?:50|100|200|300|400|500|600|700|800|900|950))|\[(#[0-9a-fA-F]{3,8})\])(?![\w-])"
+)
+TW_CRAMPED_PAD_RE = re.compile(
+    r"(?<![\w-])(?:p|px|py|pt|pr|pb|pl|ps|pe)-(?:0|0\.5|1|1\.5)(?![\w-])"
+)
+DISPLAY_SELECTOR_RE = re.compile(
+    r"(?:^|[\s,>+~])(?:h1|h2|\.hero|\.display|\.wordmark|\.title|\[class\*=[\"']?title)(?:$|[\s,>+~:.#\[])",
+    re.I,
+)
+OVERUSED_DISPLAY_FONTS = frozenset({
+    "inter", "roboto", "arial", "helvetica", "helvetica neue", "open sans", "lato",
+    "montserrat", "system-ui", "ui-sans-serif", "-apple-system", "blinkmacsystemfont",
+})
+ICON_TILE_RE = re.compile(
+    r"<(?:div|span)\b[^>]*\bclass(?:Name)?\s*=\s*[\"'][^\"']*\b(?:icon|icon-tile|icon-box|feature-icon|icon-wrap)\b[^\"']*[\"'][^>]*>"
+    r"[\s\S]{0,240}?</(?:div|span)>\s*<h[1-3]\b",
+    re.I,
+)
+BUTTON_OR_CARD_SELECTOR_RE = re.compile(
+    r"(?:^|[\s,>+~])(?:button|\.btn|\.button|\.card|\.feature|\[type=[\"']?(?:submit|button))(?:$|[\s,>+~:.#\[])",
+    re.I,
+)
+PADDING_DECL_RE = re.compile(r"(?<![\w-])padding(?:-(?:top|right|bottom|left|inline|block))?\s*:\s*([^;{}]+)", re.I)
+CSS_COLOR_DECL_RE = re.compile(r"(?<![\w-])color\s*:\s*([^;{}]+)", re.I)
+CSS_BG_DECL_RE = re.compile(r"(?<![\w-])background(?:-color)?\s*:\s*([^;{}]+)", re.I)
+CSS_FONT_SIZE_DECL_RE = re.compile(r"font-size\s*:\s*([^;{}]+)", re.I)
+CSS_FONT_WEIGHT_DECL_RE = re.compile(r"font-weight\s*:\s*([^;{}]+)", re.I)
+
+# Tailwind v3 neutrals used for same-element contrast checks (UNM-58).
+TW_PALETTE_RGB = {
+    "white": (255, 255, 255),
+    "black": (0, 0, 0),
+    "slate-50": (248, 250, 252), "slate-100": (241, 245, 249), "slate-200": (226, 232, 240),
+    "slate-300": (203, 213, 225), "slate-400": (148, 163, 184), "slate-500": (100, 116, 139),
+    "slate-600": (71, 85, 105), "slate-700": (51, 65, 85), "slate-800": (30, 41, 59),
+    "slate-900": (15, 23, 42), "slate-950": (2, 6, 23),
+    "gray-50": (249, 250, 251), "gray-100": (243, 244, 246), "gray-200": (229, 231, 235),
+    "gray-300": (209, 213, 219), "gray-400": (156, 163, 175), "gray-500": (107, 114, 128),
+    "gray-600": (75, 85, 99), "gray-700": (55, 65, 81), "gray-800": (31, 41, 55),
+    "gray-900": (17, 24, 39), "gray-950": (3, 7, 18),
+    "zinc-400": (161, 161, 170), "zinc-500": (113, 113, 122), "zinc-900": (24, 24, 27),
+    "neutral-400": (163, 163, 163), "neutral-500": (115, 115, 115), "neutral-900": (23, 23, 23),
+    "stone-400": (168, 162, 158), "stone-500": (120, 113, 108), "stone-900": (28, 25, 23),
+}
 CLASS_ATTR_RE = re.compile(
     r"(?<![\w-])(?::?class|className|class:list|\[class\]|\[ngClass\])\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|\{\s*`([^`]*)`\s*\})"
 )
@@ -579,6 +647,7 @@ def _rgb_info(r: float, g: float, b: float, alpha: float) -> Dict[str, object]:
         "light": (r + g + b) / 3.0 >= LIGHT_NEUTRAL_MIN_RGB and alpha >= MIN_VISIBLE_ALPHA,
         "rgb": (int(round(r)), int(round(g)), int(round(b))),
         "oklch": None,
+        "alpha": alpha,
     }
 
 
@@ -592,7 +661,8 @@ def color_info(token: str) -> Optional[Dict[str, object]]:
         if len(h) not in (6, 8) or not re.fullmatch(r"[0-9a-f]+", h):
             return None
         alpha = int(h[6:8], 16) / 255.0 if len(h) == 8 else 1.0
-        return _rgb_info(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha)
+        info = _rgb_info(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha)
+        return info
     m = COLOR_FUNC_PARSE_RE.match(t)
     if m:
         fn, inner = m.group(1), m.group(2)
@@ -669,6 +739,78 @@ def is_stock_purple(token: str) -> bool:
 STOCK_PURPLE_RGB = frozenset(
     (int(h[1:3], 16), int(h[3:5], 16), int(h[5:7], 16)) for h in STOCK_PURPLE_HEX
 )
+
+
+def _srgb_channel(channel: float) -> float:
+    x = channel / 255.0
+    return x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4
+
+
+def relative_luminance(rgb: Tuple[int, int, int]) -> float:
+    r, g, b = rgb
+    return 0.2126 * _srgb_channel(r) + 0.7152 * _srgb_channel(g) + 0.0722 * _srgb_channel(b)
+
+
+def contrast_ratio(fg: Tuple[int, int, int], bg: Tuple[int, int, int]) -> float:
+    lighter, darker = sorted((relative_luminance(fg), relative_luminance(bg)), reverse=True)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def rgb_from_token(token: str) -> Optional[Tuple[int, int, int]]:
+    info = color_info(token)
+    if not info or info.get("rgb") is None:
+        return None
+    alpha = float(info.get("alpha", 1.0))  # type: ignore[arg-type]
+    if alpha < 0.85:
+        return None
+    rgb = info["rgb"]
+    return (int(rgb[0]), int(rgb[1]), int(rgb[2]))  # type: ignore[index]
+
+
+def first_rgb_in(value: str) -> Optional[Tuple[int, int, int]]:
+    if "var(" in value or "{{" in value:
+        return None
+    for m in COLOR_TOKEN_RE.finditer(value):
+        rgb = rgb_from_token(m.group(0))
+        if rgb is not None:
+            return rgb
+    named = value.strip().lower()
+    if named in TW_PALETTE_RGB:
+        return TW_PALETTE_RGB[named]
+    return None
+
+
+def contrast_floor(font_size_px: Optional[float], font_weight: str) -> float:
+    weight = font_weight.strip().lower()
+    bold = weight in {"bold", "bolder"} or (weight.isdigit() and int(weight) >= 700)
+    if font_size_px is not None and (font_size_px >= LARGE_TEXT_PX or (bold and font_size_px >= LARGE_BOLD_TEXT_PX)):
+        return CONTRAST_LARGE_MIN
+    return CONTRAST_BODY_MIN
+
+
+def tw_palette_rgb(match: "re.Match[str]") -> Optional[Tuple[int, int, int]]:
+    if match.group(1):
+        return TW_PALETTE_RGB.get(match.group(1))
+    if match.group(2):
+        return TW_PALETTE_RGB.get(match.group(2))
+    if match.group(3):
+        return rgb_from_token(match.group(3))
+    return None
+
+
+def primary_font_name(stack: str) -> str:
+    return stack.split(",")[0].strip().strip("\"'").lower()
+
+
+def padding_values_px(value: str) -> List[float]:
+    vals: List[float] = []
+    for tok in value.replace("/", " ").split():
+        px = parse_px(tok)
+        if px is not None:
+            vals.append(px)
+        elif re.fullmatch(r"0", tok):
+            vals.append(0.0)
+    return vals
 
 
 def classify_gradient(args: str) -> Optional[str]:
@@ -783,6 +925,36 @@ def scan_style_values(text: str, ln: Callable[[int], int], add_finding: AddFindi
             add_finding("UNM-46", ln(m.start()), extra=f"blur({m.group(1)}{m.group(2)}).")
 
 
+def scan_quality_css_rule(selector: str, body: str, line_no: int, add_finding: AddFinding) -> None:
+    color_m = CSS_COLOR_DECL_RE.search(body)
+    bg_m = CSS_BG_DECL_RE.search(body)
+    if color_m and bg_m:
+        fg = first_rgb_in(color_m.group(1))
+        bg = None if "gradient(" in bg_m.group(1).lower() else first_rgb_in(bg_m.group(1))
+        if fg and bg:
+            size_m = CSS_FONT_SIZE_DECL_RE.search(body)
+            weight_m = CSS_FONT_WEIGHT_DECL_RE.search(body)
+            size_px = parse_px(size_m.group(1).strip()) if size_m else None
+            floor = contrast_floor(size_px, weight_m.group(1) if weight_m else "")
+            ratio = contrast_ratio(fg, bg)
+            if ratio < floor:
+                add_finding("UNM-58", line_no, extra=f"{ratio:.2f}:1, needs {floor:.1f}:1.")
+
+    if DISPLAY_SELECTOR_RE.search(selector):
+        fam_m = re.search(r"font-family\s*:\s*([^;{}]+)", body, re.I)
+        if fam_m and "var(" not in fam_m.group(1):
+            primary = primary_font_name(fam_m.group(1))
+            if primary in OVERUSED_DISPLAY_FONTS:
+                add_finding("UNM-60", line_no, extra=primary)
+
+    if BUTTON_OR_CARD_SELECTOR_RE.search(selector):
+        for pad_m in PADDING_DECL_RE.finditer(body):
+            vals = padding_values_px(pad_m.group(1))
+            if vals and max(vals) < CRAMPED_PADDING_MAX_PX and max(vals) > 0:
+                add_finding("UNM-62", line_no, extra=pad_m.group(0).strip())
+                break
+
+
 def scan_tailwind(text: str, add_finding: AddFinding) -> None:
     for m in TW_GRADIENT_RE.finditer(text):
         klass = enclosing_string(text, m.start())
@@ -832,6 +1004,23 @@ def scan_tailwind(text: str, add_finding: AddFinding) -> None:
         px = TW_BLUR_PX.get(m.group(1) or "", 0.0) if m.group(1) else float(m.group(2))
         if px >= ORB_MIN_BLUR_PX:
             add_finding("UNM-46", line_of(text, m.start()), extra=m.group(0))
+    for start, klass in class_strings(text):
+        gray = TW_GRAY_TEXT_RE.search(klass)
+        chroma_bg = TW_CHROMATIC_BG_RE.search(klass)
+        if gray and chroma_bg:
+            add_finding("UNM-59", line_of(text, start), extra=f"{gray.group(0)} on {chroma_bg.group(0)}")
+        text_m = TW_TEXT_COLOR_RE.search(klass)
+        bg_m = TW_BG_COLOR_RE.search(klass)
+        if text_m and bg_m:
+            fg = tw_palette_rgb(text_m)
+            bg = tw_palette_rgb(bg_m)
+            if fg and bg:
+                ratio = contrast_ratio(fg, bg)
+                if ratio < CONTRAST_BODY_MIN:
+                    add_finding("UNM-58", line_of(text, start), extra=f"{ratio:.2f}:1, needs {CONTRAST_BODY_MIN:.1f}:1.")
+        if TW_CRAMPED_PAD_RE.search(klass) and re.search(r"(?:^|[\s\"'])(?:btn|button|card|feature)\b", klass, re.I):
+            add_finding("UNM-62", line_of(text, start), extra=TW_CRAMPED_PAD_RE.search(klass).group(0))  # type: ignore[union-attr]
+
     for m in TW_IDLE_ANIM_RE.finditer(text):
         add_finding("UNM-47", line_of(text, m.start()), extra=m.group(0))
 
@@ -1089,6 +1278,23 @@ def scan_css_block(css: str, base_line: int, add_finding: AddFinding) -> None:
         if anim and not IDLE_ALLOW_RE.search(selector + " " + body):
             add_finding("UNM-47", ln(body_offset + anim.start()), extra=anim.group(1).strip()[:60])
 
+        scan_quality_css_rule(selector, body, ln(body_offset), add_finding)
+
+    # File-level display default: only overused families declared, and the file has a heading.
+    declared_primaries: Set[str] = set()
+    first_display_line = base_line
+    for m in re.finditer(r"font-family\s*:\s*([^;{}]+)", css, re.I):
+        raw = m.group(1).strip()
+        if raw.startswith("var(") or "{{" in raw:
+            continue
+        primary = primary_font_name(raw)
+        if primary and primary not in {"inherit", "sans-serif", "serif", "monospace", "ui-monospace"}:
+            if not declared_primaries:
+                first_display_line = ln(m.start())
+            declared_primaries.add(primary)
+    if declared_primaries and declared_primaries <= OVERUSED_DISPLAY_FONTS and re.search(r"\bh1\b|\bh2\b", css, re.I):
+        add_finding("UNM-60", first_display_line, extra=", ".join(sorted(declared_primaries)))
+
     if len(distinct_sizes) > MAX_FONT_SIZES_PER_FILE:
         add_finding("UNM-14", first_size_line, extra=f"Found {len(distinct_sizes)} literal font sizes.")
 
@@ -1097,6 +1303,41 @@ def scan_css_block(css: str, base_line: int, add_finding: AddFinding) -> None:
     raw_hex_matches = list(HEX_COLOR_RE.finditer(stripped_tokens))
     if len(raw_hex_matches) > MAX_RAW_HEX_OUTSIDE_TOKENS:
         add_finding("UNM-30", base_line, extra=f"Found {len(raw_hex_matches)} raw hex literals outside token blocks.")
+
+
+def scan_quality_markup(text: str, add_finding: AddFinding) -> None:
+    for m in ICON_TILE_RE.finditer(text):
+        add_finding("UNM-61", line_of(text, m.start()))
+    for m in re.finditer(r"<h[12]\b([^>]*)>", text, re.I):
+        fam = re.search(r"font-family\s*:\s*([^;\"']+)", m.group(1), re.I)
+        if fam and "var(" not in fam.group(1):
+            primary = primary_font_name(fam.group(1))
+            if primary in OVERUSED_DISPLAY_FONTS:
+                add_finding("UNM-60", line_of(text, m.start()), extra=primary)
+    for m in re.finditer(r"<(?:button|a)\b([^>]*)>", text, re.I):
+        attrs = m.group(1)
+        class_m = re.search(r"""class(?:Name)?\s*=\s*["']([^"']+)["']""", attrs)
+        style_m = re.search(r"""style\s*=\s*["']([^"']+)["']""", attrs)
+        cramped = TW_CRAMPED_PAD_RE.search(class_m.group(1)) if class_m else None
+        if cramped:
+            add_finding("UNM-62", line_of(text, m.start()), extra=cramped.group(0))
+        if not style_m:
+            continue
+        style = style_m.group(1)
+        for pad_m in PADDING_DECL_RE.finditer(style):
+            vals = padding_values_px(pad_m.group(1))
+            if vals and 0 < max(vals) < CRAMPED_PADDING_MAX_PX:
+                add_finding("UNM-62", line_of(text, m.start()), extra=pad_m.group(0).strip())
+                break
+        color_m = CSS_COLOR_DECL_RE.search(style)
+        bg_m = CSS_BG_DECL_RE.search(style)
+        if color_m and bg_m:
+            fg = first_rgb_in(color_m.group(1))
+            bg = first_rgb_in(bg_m.group(1))
+            if fg and bg:
+                ratio = contrast_ratio(fg, bg)
+                if ratio < CONTRAST_BODY_MIN:
+                    add_finding("UNM-58", line_of(text, m.start()), extra=f"{ratio:.2f}:1.")
 
 
 def scan_markup(text: str, add_finding: AddFinding) -> None:
@@ -1128,6 +1369,7 @@ def scan_markup(text: str, add_finding: AddFinding) -> None:
     scan_style_values(no_style, lambda off: line_of(no_style, off), add_finding)
     scan_tailwind(no_style, add_finding)
     scan_micrographics(no_style, add_finding)
+    scan_quality_markup(no_style, add_finding)
     for m in GLASS_DECL_RE.finditer(no_style):
         add_finding("UNM-45", line_of(no_style, m.start()))
     for m in INFINITE_ANIM_RE.finditer(no_style):
@@ -1404,6 +1646,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("target", nargs="?", default=".", help="File or directory to scan (default: .)")
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
     parser.add_argument("--sarif", action="store_true", help="Emit SARIF 2.1.0 log for GitHub Code Scanning")
+    parser.add_argument("--github", action="store_true", help="Emit GitHub Actions annotations for each finding")
     parser.add_argument("--list-rules", action="store_true", help=f"Print all {len(RULES)} UNM rules and exit")
     parser.add_argument("--fail-on", choices=["P0", "P1", "P2", "P3"], default="P3",
                         help="Exit 2 only when findings at or above this severity exist (default: P3, any finding)")
@@ -1437,6 +1680,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(json.dumps(to_sarif(res, execution_successful=True), indent=2))
     elif args.json:
         print(json.dumps(res, indent=2))
+    elif args.github:
+        level_for = {"P0": "error", "P1": "error", "P2": "warning", "P3": "notice"}
+        for f in res["findings"]:  # type: ignore[union-attr]
+            level = level_for.get(str(f["severity"]), "warning")
+            msg = f"{f['message']} Fix: {f['fix']}".replace("\n", " ")
+            print(f"::{level} file={f['file']},line={f['line']},title={f['rule']}::{msg}")
+        if args.report_unused_ignores:
+            for u in res["unused_ignores"]:  # type: ignore[union-attr]
+                print(f"::warning file={u['file']},line={u['line']},title=UNUSED-WAIVER::{u['message']}")
     else:
         c = res["counts"]
         print(f"Unmistakable Scan: {res['scanned_files']} file(s) | "

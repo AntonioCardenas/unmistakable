@@ -1,13 +1,13 @@
-# Commands Playbook, Audit Rubric, and 57-Rule Anti-Slop Catalog
+# Commands Playbook, Audit Rubric, and 62-Rule Anti-Slop Catalog
 
-Execution guide for all 20 `/unmistakable` commands, the 24-point Technical Audit Health Score (`0-4` across 6 dimensions), and the 57 deterministic rules enforced by `scripts/detect_slop.py`.
+Execution guide for all 20 `/unmistakable` commands, the 24-point Technical Audit Health Score (`0-4` across 6 dimensions), and the 62 deterministic rules enforced by `scripts/detect_slop.py`.
 
 ## Contents
 - Command execution playbooks
 - Technical audit rubric (24-point health score)
 - Critique rubric (UX and visual direction review)
 - Foundations roadmap (18 ship-readiness gates)
-- Deterministic 57-rule catalog (UNM-01 to UNM-57)
+- Deterministic 62-rule catalog (UNM-01 to UNM-62)
 
 ## Command execution playbooks
 
@@ -32,7 +32,7 @@ Execution guide for all 20 `/unmistakable` commands, the 24-point Technical Audi
 
 ### Evaluate, Harden & Ship
 - **`audit [target]`:** Run `python3 scripts/detect_slop.py <target> --json`, inspect source and rendered states, and output the 24-point Audit Health Score report below without modifying files.
-- **`critique [target]`:** Evaluate visual authority, mode alignment, focal hierarchy, copy clarity, and anti-slop originality; deliver the top 3 highest-leverage design changes before minor polish notes.
+- **`critique [target]`:** Lead with the single biggest issue, then evaluate visual authority, mode alignment, focal hierarchy, copy clarity, and anti-slop originality; deliver the top 3 highest-leverage design changes before minor polish notes.
 - **`harden [target]`:** Apply `references/production-hardening.md`: long-text truncation/wrapping, RTL logical properties, Arabic ZWNJ and `Intl` formatting, network/API error recovery, concurrency locks, and pointer-gesture cancellation.
 - **`optimize [target]`:** Fix Core Web Vitals (`LCP < 2.5s`, `INP < 200ms`, `CLS < 0.1`), eager hero `fetchpriority="high"`, image `width`/`height`/`aspect-ratio`, font `size-adjust`, and below-fold `content-visibility: auto`.
 - **`seo [target]`:** Apply `references/seo-and-geo-patterns.md`: single `<h1>`, semantic landmarks, canonical + OpenGraph `1200x630`, validated Schema.org JSON-LD, answer-first lead blocks, semantic `<table>`/`<dl>`, and `llms.txt`.
@@ -88,9 +88,9 @@ Run `/unmistakable critique` independent of mechanical linter noise first, answe
 17. `ai-search-crawlers` - A static robots.txt does not fully block search or AI answer agents (`Googlebot`, `Bingbot`, `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`); training-only crawlers may be blocked.
 18. `icon-system` - Exactly one icon family across source imports and `package.json` (outline and solid variants of one family count once; `react-icons` sub-packages count separately).
 
-## Deterministic 57-rule catalog (UNM-01 to UNM-57)
+## Deterministic 62-rule catalog (UNM-01 to UNM-62)
 
-`scripts/detect_slop.py` enforces 57 rules across markup, stylesheets, inline styles, JSX style objects, and Tailwind utilities. Gate CI on a severity with `--fail-on P1`. Suppress a verified intentional exception on one line or file with `<!-- unmistakable-disable UNM-XX: reason -->` or `/* unmistakable-disable UNM-XX: reason */`.
+`scripts/detect_slop.py` enforces 62 rules across markup, stylesheets, inline styles, JSX style objects, and Tailwind utilities. Gate CI on a severity with `--fail-on P1`. Suppress a verified intentional exception on one line or file with `<!-- unmistakable-disable UNM-XX: reason -->` or `/* unmistakable-disable UNM-XX: reason */`.
 
 | ID | Sev | Scope | Rule Summary |
 |---|---|---|---|
@@ -151,3 +151,8 @@ Run `/unmistakable critique` independent of mechanical linter noise first, answe
 | `UNM-55` | P2 | Icons | Hardcoded hex/rgb/hsl `fill`, `stroke`, or `color` inside an icon SVG or icon component (logos and flags exempt) |
 | `UNM-56` | P2 | Icons | Imports from more than one icon family in one file (`react-icons` sub-packages count separately) |
 | `UNM-57` | P2 | Slop | Stock illustration pack reference (unDraw, Storyset, Humaaans, DrawKit, Open Peeps, ManyPixels, Blush) |
+| `UNM-58` | P1 | A11y | Hardcoded text/background pair below WCAG AA contrast (`4.5:1` body, `3:1` large text) |
+| `UNM-59` | P1 | A11y | Gray Tailwind text (`text-slate-400`, `text-gray-400`) on a chromatic background in the same element |
+| `UNM-60` | P2 | Type | Inter, Roboto, Arial, Helvetica, or `system-ui` used as the display face |
+| `UNM-61` | P2 | Slop | Rounded-square icon tile perched above a feature heading |
+| `UNM-62` | P2 | Sloppy | Cramped padding under `8px` on a button or card |

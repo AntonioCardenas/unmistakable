@@ -1,5 +1,5 @@
 name: Unmistakable AI-Slop Scanner
-description: Fail PRs that ship AI-slop UI, icon drift, a11y, Core Web Vitals, or SEO/GEO defects. 57 offline rules, SARIF output.
+description: Fail PRs that ship AI-slop UI, icon drift, a11y, Core Web Vitals, or SEO/GEO defects. 62 offline rules, SARIF output.
 author: Antonio Cardenas
 branding:
   icon: eye
@@ -42,4 +42,4 @@ runs:
           exit 1
         fi
         echo "sarif-file=$UNM_SARIF" >> "$GITHUB_OUTPUT"
-        python3 "$GITHUB_ACTION_PATH/scripts/detect_slop.py" "$UNM_PATH" --fail-on "$UNM_FAIL_ON"
+        python3 "$GITHUB_ACTION_PATH/scripts/detect_slop.py" "$UNM_PATH" --fail-on "$UNM_FAIL_ON" --github

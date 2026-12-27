@@ -1,7 +1,7 @@
 {
   "name": "unmistakable",
-  "version": "1.2.1",
-  "description": "Anti-slop frontend design skill for coding agents, with a 57-rule offline scanner that flags AI slop before you ship.",
+  "version": "1.3.0",
+  "description": "Anti-slop frontend design skill for coding agents, with a 62-rule offline scanner that flags AI slop before you ship.",
   "author": {
     "name": "Antonio Cardenas",
     "url": "https://github.com/AntonioCardenas"

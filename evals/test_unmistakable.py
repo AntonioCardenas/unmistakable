@@ -183,8 +183,8 @@ class UnmistakableSkillTests(unittest.TestCase):
             sarif = detect_slop.to_sarif(res)
             self.assertEqual(sarif["version"], "2.1.0")
             self.assertEqual(len(sarif["runs"][0]["tool"]["driver"]["rules"]), len(detect_slop.RULES))
-            self.assertEqual(len(detect_slop.RULES), 57)
-            self.assertEqual([r["id"] for r in detect_slop.RULES], [f"UNM-{i:02d}" for i in range(1, 58)])
+            self.assertEqual(len(detect_slop.RULES), 62)
+            self.assertEqual([r["id"] for r in detect_slop.RULES], [f"UNM-{i:02d}" for i in range(1, 63)])
             self.assertTrue(sarif["runs"][0]["invocations"][0]["executionSuccessful"])
             self.assertEqual(sarif["runs"][0]["results"], [])
 
@@ -384,6 +384,47 @@ class UnmistakableSkillTests(unittest.TestCase):
             res = detect_slop.scan_path(str(target))
         self._findings = res["findings"]
         return {f["rule"] for f in res["findings"]}
+
+    def test_quality_rules_catch_contrast_gray_on_color_display_font_tiles_and_padding(self) -> None:
+        css = """
+        .muted { color: #9ca3af; background: #ffffff; }
+        h1 { font-family: Inter, sans-serif; }
+        .btn { padding: 4px 6px; }
+        """
+        flagged = self._scan_text("quality.css", css)
+        for rule in ("UNM-58", "UNM-60", "UNM-62"):
+            self.assertIn(rule, flagged)
+
+        markup = """
+        <button class="bg-blue-600 text-slate-400">Save</button>
+        <section>
+          <div class="icon">Go</div>
+          <h2>Fast setup</h2>
+        </section>
+        <a class="btn p-1" href="/start">Start</a>
+        """
+        flagged = self._scan_text("quality.html", markup)
+        for rule in ("UNM-59", "UNM-61", "UNM-62"):
+            self.assertIn(rule, flagged)
+
+        clean = """
+        :root { --color-text: #111111; --color-bg: #ffffff; }
+        body { color: var(--color-text); background: var(--color-bg); font-family: "Source Serif 4", serif; }
+        h1 { font-family: "Fraunces", serif; }
+        .btn { padding: 12px 16px; color: #111111; background: #f4f1ea; }
+        """
+        flagged = self._scan_text("clean-quality.css", clean)
+        self.assertEqual(flagged & {"UNM-58", "UNM-59", "UNM-60", "UNM-61", "UNM-62"}, set(), f"False positives: {self._findings}")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "contrast.css"
+            bad.write_text(".muted { color: #9ca3af; background: #ffffff; }\n", encoding="utf-8")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                code = detect_slop.main([str(bad), "--github", "--fail-on", "P1"])
+            self.assertEqual(code, 2)
+            self.assertIn("::error file=contrast.css", buf.getvalue())
+            self.assertIn("title=UNM-58", buf.getvalue())
 
     def test_inline_waivers_and_unused_waiver_reporting(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -5,11 +5,11 @@
 # Unmistakable
 
 **Stop shipping AI slop.**<br>
-A design skill that keeps coding agents away from generic AI-looking UI, plus a 57-rule offline scanner that flags it in your code before you ship.
+A design skill that keeps coding agents away from generic AI-looking UI, plus a 62-rule offline scanner that flags it in your code before you ship.
 
 [![CI](https://github.com/AntonioCardenas/unmistakable/actions/workflows/ci.yml/badge.svg)](https://github.com/AntonioCardenas/unmistakable/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![57 rules](https://img.shields.io/badge/scanner-57%20rules-ab343b)](references/commands-and-audit-rubric.md#deterministic-57-rule-catalog-unm-01-to-unm-57)
+[![62 rules](https://img.shields.io/badge/scanner-62%20rules-ab343b)](references/commands-and-audit-rubric.md#deterministic-62-rule-catalog-unm-01-to-unm-62)
 [![Python 3.8+ stdlib](https://img.shields.io/badge/runtime-Python%203.8%2B%20stdlib-151423)](scripts/detect_slop.py)
 [![SARIF 2.1.0](https://img.shields.io/badge/CI-SARIF%202.1.0-151423)](#github-action)
 [![skills.sh](https://img.shields.io/badge/skills.sh-unmistakable-151423)](https://www.skills.sh/antoniocardenas/unmistakable/unmistakable)
@@ -27,13 +27,13 @@ npx skills add AntonioCardenas/unmistakable
 
 </div>
 
-![Hand-drafted comparison sheet on graph paper. Left panel, labeled Default slop, 55 findings: a 50/50 hero with a pill badge, two pill buttons, and three icon cards, struck through in red. Right panel, labeled Unmistakable, 0 findings: bold typographic hierarchy, a technical cross-section with dimension arrows, and a spec table.](assets/before-after.png)
+![Hand-drafted comparison sheet on graph paper. Left panel, labeled Default slop, 59 findings: a 50/50 hero with a pill badge, two pill buttons, and three icon cards, struck through in red. Right panel, labeled Unmistakable, 0 findings: bold typographic hierarchy, a technical cross-section with dimension arrows, and a spec table.](assets/before-after.png)
 
-<sub><strong>Without Unmistakable vs. With Unmistakable:</strong> Illustration of the two fixture pages in <a href="evals/fixtures/">evals/fixtures/</a>: the same product and facts, built once the way agents default (55 findings) and once with this skill (0 findings). The finding counts are real; run the scanner on both yourself.</sub>
+<sub><strong>Without Unmistakable vs. With Unmistakable:</strong> Illustration of the two fixture pages in <a href="evals/fixtures/">evals/fixtures/</a>: the same product and facts, built once the way agents default (59 findings) and once with this skill (0 findings). The finding counts are real; run the scanner on both yourself.</sub>
 
 ## What it does
 
-A design skill that keeps coding agents away from generic AI-looking UI: no purple gradients, glows or glass cards. It also ships a 57-rule offline scanner that flags AI slop in your code before you ship. MIT, no API key, no network.
+A design skill that keeps coding agents away from generic AI-looking UI: no purple gradients, glows or glass cards. It also ships a 62-rule offline scanner that flags AI slop in your code before you ship. MIT, no API key, no network.
 
 ## See it in 30 seconds
 
@@ -68,7 +68,7 @@ Unmistakable gives the agent taste rules it can follow and a scanner it cannot a
 - **One graphic language.** Icons, markers, dividers, data glyphs, spot art, and social cards all come from a named motif inventory in `DESIGN.md`, drawn with one stroke, one icon family, and theme colors. Nothing ships that the design system cannot name.
 - **A flat, honest depth model.** Borders and surface steps instead of glows, gradients, glass, and stacked shadows. One neutral shadow token for things that actually float.
 - **No invented facts.** No fabricated user counts, ratings, testimonials, or logos. Brand tokens come from your real site, screenshot, or code.
-- **Proof, not adjectives.** 57 deterministic checks, an 18-gate ship checklist, SARIF output for GitHub code scanning, and a reusable GitHub Action. Python standard library only: no API keys, no network, no telemetry.
+- **Proof, not adjectives.** 62 deterministic checks, an 18-gate ship checklist, SARIF output for GitHub code scanning, and a reusable GitHub Action. Python standard library only: no API keys, no network, no telemetry.
 - **Search and AI answer visibility built in.** Valid JSON-LD, passage-level writing that answer engines quote, a robots.txt that keeps AI search while opting out of training, and honest guidance on `llms.txt`.
 
 ## Install
@@ -172,11 +172,12 @@ python3 scripts/detect_slop.py src/                      # human-readable report
 python3 scripts/detect_slop.py src/ --fail-on P1         # exit 2 only for P0/P1 findings
 python3 scripts/detect_slop.py src/ --json               # machine-readable for agents
 python3 scripts/detect_slop.py src/ --sarif > out.sarif  # GitHub code scanning
-python3 scripts/detect_slop.py --list-rules              # all 57 rules
+python3 scripts/detect_slop.py src/ --github             # GitHub Actions annotations
+python3 scripts/detect_slop.py --list-rules              # all 62 rules
 python3 scripts/check_foundations.py .                   # 18 ship-readiness gates
 ```
 
-Rules span seven families: anti-slop visuals (`UNM-01` to `UNM-08`, `UNM-41` to `UNM-47`), micrographic coherence (`UNM-32`, `UNM-54` to `UNM-57`), copy and invented proof, typography, sloppy craft, accessibility and Core Web Vitals, and technical SEO and GEO. Severity runs from `P0` (blocking) to `P3` (polish). The full catalog is in [references/commands-and-audit-rubric.md](references/commands-and-audit-rubric.md#deterministic-57-rule-catalog-unm-01-to-unm-57).
+Rules span seven families: anti-slop visuals (`UNM-01` to `UNM-08`, `UNM-41` to `UNM-47`), micrographic coherence (`UNM-32`, `UNM-54` to `UNM-57`), copy and invented proof, typography, sloppy craft, accessibility and Core Web Vitals, and technical SEO and GEO. Severity runs from `P0` (blocking) to `P3` (polish). The full catalog is in [references/commands-and-audit-rubric.md](references/commands-and-audit-rubric.md#deterministic-62-rule-catalog-unm-01-to-unm-62).
 
 ## GitHub Action
 
@@ -243,7 +244,7 @@ Details: [references/seo-and-geo-patterns.md](references/seo-and-geo-patterns.md
 | | Without Unmistakable (prompt-only rules) | With Unmistakable |
 |---|---|---|
 | Taste guidance | Adjectives ("make it modern") | Visitor Modes, a Direction Contract, a depth model, and a 60-second slop review |
-| Enforcement | None | 57 deterministic rules, `--fail-on`, SARIF, a GitHub Action |
+| Enforcement | None | 62 deterministic rules, `--fail-on`, SARIF, a GitHub Action |
 | Graphic coherence | None | Motif inventory, one icon family, token strokes and sizes, `icon-system` gate |
 | Tailwind awareness | Rarely | Gradient stops, colored shadows, `backdrop-blur`, `blur-3xl`, radius and `z-[]` drift |
 | Design-system output | None | `DESIGN.md`, `tokens.css`, `design-system.html`, A4 PDF |
@@ -263,7 +264,7 @@ Unmistakable complements accessibility and performance tools like axe and Lighth
 ## FAQ
 
 ### What is Unmistakable?
-Unmistakable is an open-source agent skill that teaches coding agents to build web interfaces with a committed visual direction instead of the default AI look. It ships a 57-rule offline scanner, an 18-gate ship checklist, design-system and brand-book generators, and technical SEO plus GEO patterns. It is MIT licensed.
+Unmistakable is an open-source agent skill that teaches coding agents to build web interfaces with a committed visual direction instead of the default AI look. It ships a 62-rule offline scanner, an 18-gate ship checklist, design-system and brand-book generators, and technical SEO plus GEO patterns. It is MIT licensed.
 
 ### Which coding agents does it work with?
 Any agent that loads `SKILL.md` skills: Claude Code, Cursor, Grok Build, Codex CLI, Gemini CLI, GitHub Copilot, Windsurf, OpenCode, and Google Antigravity. The scanner and checklist are plain Python, so they also run in any CI system or pre-commit hook.
@@ -306,9 +307,9 @@ unmistakable/
 │   ├── brand-and-design-system.md    # Evidence-first extraction, HTML and A4 outputs
 │   ├── production-hardening.md       # Overflow, RTL, Intl, gestures, WCAG 2.2, CWV
 │   ├── seo-and-geo-patterns.md       # Head contract, JSON-LD, GEO, AI crawlers, llms.txt
-│   └── commands-and-audit-rubric.md  # 20 command playbooks, audit rubric, 57-rule catalog
+│   └── commands-and-audit-rubric.md  # 20 command playbooks, audit rubric, 62-rule catalog
 ├── scripts/
-│   ├── detect_slop.py                # 57-rule scanner (text, JSON, SARIF)
+│   ├── detect_slop.py                # 62-rule scanner (text, JSON, SARIF)
 │   ├── check_foundations.py          # 18 ship-readiness gates
 │   └── render_brand_book.py          # Headless-browser A4 PDF renderer
 ├── assets/                           # Logo, templates, and drafting-sheet images (with prompt sidecars)

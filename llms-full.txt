@@ -1,6 +1,6 @@
 # Unmistakable: full reference for AI agents and answer engines
 
-> Unmistakable is an open-source (MIT) agent skill that stops coding agents from shipping generic AI-looking web interfaces. It combines taste rules an agent can follow (Visitor Modes, a Direction Contract, a flat depth model, one graphic language for icons and micrographics, strict type discipline, no invented facts) with a 57-rule offline scanner, an 18-gate ship checklist, design-system and A4 brand-book generators, and technical SEO plus GEO patterns. Scripts use the Python 3.8+ standard library only: no API keys, no network, no telemetry.
+> Unmistakable is an open-source (MIT) agent skill that stops coding agents from shipping generic AI-looking web interfaces. It combines taste rules an agent can follow (Visitor Modes, a Direction Contract, a flat depth model, one graphic language for icons and micrographics, strict type discipline, no invented facts) with a 62-rule offline scanner, an 18-gate ship checklist, design-system and A4 brand-book generators, and technical SEO plus GEO patterns. Scripts use the Python 3.8+ standard library only: no API keys, no network, no telemetry.
 
 Repository: https://github.com/AntonioCardenas/unmistakable
 
@@ -93,6 +93,11 @@ One point per yes on the first viewport: (1) gradient, glow, glass, or blob pres
 - `UNM-55` (P2, Icons): Hardcoded color inside an icon SVG or icon component (not currentColor or a token).
 - `UNM-56` (P2, Icons): Mixed icon families in one file (e.g. lucide + react-icons, or react-icons/fa + react-icons/md).
 - `UNM-57` (P2, Slop): Stock illustration pack (unDraw, Storyset, Humaaans, DrawKit, Open Peeps, ManyPixels).
+- `UNM-58` (P1, A11y): Hardcoded text/background pair below WCAG AA contrast.
+- `UNM-59` (P1, A11y): Gray text on a chromatic background in the same element.
+- `UNM-60` (P2, Type): Default Inter, Roboto, Arial, or system-ui used as the display face.
+- `UNM-61` (P2, Slop): Rounded-square icon tile perched above a feature heading.
+- `UNM-62` (P2, Sloppy): Cramped padding on a button or card (under 8px).
 
 Waive a deliberate exception with `/* unmistakable-disable UNM-XX: reason */` (line) or `unmistakable-disable-file` (file). `--report-unused-ignores` fails on stale waivers.
 
